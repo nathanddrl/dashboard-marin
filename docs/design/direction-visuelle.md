@@ -17,7 +17,7 @@ Le carnet perso d'un plongeur qui aurait exploré toute la planète : données c
 | Matière    | Kraft         | `#CDB48A`                    | papiers déchirés, onglet actif, règle               |
 | Encre 1    | Bleu riso     | `#2F4FA0`                    | titres, annotations, trame, boutons                 |
 | Encre 2    | Orange bouée  | `#F0642E`                    | tampons, repères, curseur, ce qui révèle (dorsales) |
-| Photo      | Fond photo    | `#0F3341`                    | découpes « photo », eau du globe                    |
+| Photo      | Fond photo    | `#0F3341`                    | découpes « photo », eau profonde du globe           |
 | Texte      | Graphite      | `#2B2A28`                    | texte courant                                       |
 | Ruban      | Ruban adhésif | `rgba(233, 217, 166, 0.8)`   | bandes de scotch                                    |
 

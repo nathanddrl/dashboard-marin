@@ -53,6 +53,10 @@ Frontière : le rendu (`core`, `globe`, `layers`) ne touche jamais au DOM de l'U
 
 Le thème vit dans `shared/theme/tokens.ts` : constantes TS pour le rendu, variables CSS (`--color-*`, `--font-*`, `--text-*`, `--space-*`) pour l'UI. Voir `docs/decisions/0005-direction-visuelle.md`.
 
+## Rendu du relief
+
+Dans `layers/bathymetry/`, `terrain-material.ts` assemble une seule surface (relief et eau) à partir de trois fichiers : `terrain-ramps.ts` (altitude vers teinte), `contour-line.ts` (trait de rivage en TSL) et `shore-rules.ts` (ses réglages, sans Three.js, testés). Voir `docs/decisions/0006-rendu-globe-carnet.md`.
+
 ## Cycle de vie
 
 `createApp` empile ses ressources dans une `DisposableStack` : renderer, contrôles, resize, registre, boucle. Il expose `layers` et `scene` : `experience/` y enregistre et y attache les couches. `app.dispose()` libère tout dans l'ordre inverse. Une couche suit `load` -> `attach` -> `update*` -> `dispose` (idempotent). Un moment charge ses couches à l'entrée et les libère à la sortie. En dev, le HMR appelle `dispose` avant de recharger.

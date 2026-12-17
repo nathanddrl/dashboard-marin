@@ -6,7 +6,7 @@ Cartes à venir, volontairement non détaillées.
 - C1 : globe bathymétrique et effet « vider l'océan » (GEBCO) (fait).
 - C2 : pipeline de données Python, NetCDF vers tuiles.
 - C3 : direction « carnet de plongée », en trois cartes.
-  - C3.1 : thème, polices, matières et interface du carnet (fait, en attente de validation).
-  - C3.2 : le globe dans la direction (palette du relief et de l'eau, liseré découpé, trame riso éventuelle), sans perdre la lisibilité du relief.
+  - C3.1 : thème, polices, matières et interface du carnet (fait).
+  - C3.2 : le globe dans la direction (terres, fond découvert, eau, ligne de rivage) et gestes tactiles (fait, en attente de validation).
   - C3.3 : mouvement en stop motion (déchirer, plier, tamponner, coller) et chargement progressif du relief.
 - Ensuite : couches de la planète vivante (pêche Global Fishing Watch, vagues de chaleur NOAA, blanchiment des coraux, courants Copernicus), puis la plongée (espèces OBIS).
