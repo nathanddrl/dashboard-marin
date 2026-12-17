@@ -10,16 +10,13 @@ export const NATURE_LABELS: Record<DataNature, { readonly stamp: string; readonl
     predicted: { stamp: 'PRÉDIT', text: 'prédite' },
   }
 
-/** Tampon de nature et de source. L'encre est décorative, le texte à côté porte l'information. */
+/** Tampon de nature et de source, décoratif : la fiche écrit la même chose en clair. */
 export function createNatureStamp(meta: Pick<LayerMeta, 'nature' | 'source'>): HTMLElement {
-  const { stamp, text } = NATURE_LABELS[meta.nature]
   const root = element('div', 'nature-stamp')
-  const ink = element('div', 'nature-stamp__ink')
-  ink.setAttribute('aria-hidden', 'true')
-  ink.append(
-    element('span', 'nature-stamp__nature', stamp),
+  root.setAttribute('aria-hidden', 'true')
+  root.append(
+    element('span', 'nature-stamp__nature', NATURE_LABELS[meta.nature].stamp),
     element('span', 'nature-stamp__source', meta.source),
   )
-  root.append(ink, element('p', 'visually-hidden', `Nature de la donnée : ${text}`))
   return root
 }

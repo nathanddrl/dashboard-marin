@@ -9,7 +9,7 @@ export const COLORS = {
   kraft: '#cdb48a',
   /** Encre 1, bleu riso : titres, annotations, focus. */
   inkBlue: '#2f4fa0',
-  /** Encre 2, orange bouée : texte de 24 px et plus, tampons et repères seulement. */
+  /** Encre 2, orange bouée : tampons, repères, lignes et décor, jamais un texte à lire. */
   inkOrange: '#f0642e',
   /** Décalage d'impression des grands titres. */
   inkOrangeOffset: 'rgb(240 100 46 / 0.55)',

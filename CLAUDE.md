@@ -39,7 +39,7 @@ Toute couche déclare sa provenance et sa nature. Une donnée modélisée ou pr�
 Carnet de plongée : `docs/design/direction-visuelle.md`, ADR 0005.
 
 - **Règle d'or : le DIY habille l'interface, jamais la donnée.** Globe, chiffres et légendes restent nets ; papier, ruban, tampons et annotations vivent autour et ne les recouvrent pas.
-- Deux encres seulement : bleu riso et orange bouée. Orange réservé au texte de 24 px et plus, aux tampons et aux repères, et jamais seul porteur d'une information.
+- Deux encres seulement : bleu riso et orange bouée. Orange réservé aux tampons, repères, lignes et décor : sur le papier il ne fait que 2,7:1, donc jamais de texte orange porteur d'information. Ce que dit un tampon est aussi écrit en clair, à l'écran.
 - Machine à écrire à 13 px minimum, manuscrit à 24 px minimum et toujours doublé d'un texte normal.
 - Peu d'éléments collés par écran. La fiche de plongée ne contient aucun élément focusable (ordre mobile).
 - Ne pas poser `overflow`, `transform` ou `filter` sur un parent du canvas : la découpe doit pouvoir s'enlever.

@@ -21,7 +21,7 @@ Le carnet perso d'un plongeur qui aurait exploré toute la planète : données c
 | Texte      | Graphite      | `#2B2A28`                    | texte courant                                       |
 | Ruban      | Ruban adhésif | `rgba(233, 217, 166, 0.8)`   | bandes de scotch                                    |
 
-Contrastes : bleu riso sur papier ≈ 7:1 (texte OK à toute taille). Orange bouée sur papier ≈ 3:1 : réservé au texte ≥ 24 px, aux tampons et aux éléments décoratifs ; une information portée par un tampon a toujours un équivalent texte accessible.
+Contrastes : bleu riso sur papier 6,5:1 (texte OK à toute taille). Orange bouée sur papier 2,7:1 : sous le seuil AA à toutes les tailles. Jamais de texte orange porteur d'information ; l'orange est réservé aux tampons, aux repères, aux lignes et au décor. Ce que dit un tampon est toujours écrit en clair et visible à côté.
 
 ## Typographie
 

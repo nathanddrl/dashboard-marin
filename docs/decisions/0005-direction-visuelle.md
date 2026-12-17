@@ -7,7 +7,7 @@ L'interface de C1 était provisoire. La direction retenue est le carnet d'un plo
 ## Décision
 
 - **Règle d'or : le DIY habille l'interface, jamais la donnée.** Globe, chiffres et légendes restent nets. Papier, ruban et tampons vivent autour et ne recouvrent aucun chiffre.
-- **Deux encres** : bleu riso et orange bouée. L'orange est réservé au texte de 24 px et plus, aux tampons et aux repères.
+- **Deux encres** : bleu riso et orange bouée. L'orange est réservé aux tampons, repères, lignes et décor (règle durcie en C3.2, voir Mesures).
 - **Thème dans `shared/theme/tokens.ts`**, et non dans `ui/` : le rendu doit le lire et n'importe jamais `ui/`. Un plugin Vite (`vite/theme-plugin.ts`) écrit les variables CSS dans `index.html`. Un test refuse toute couleur ailleurs.
 - **Polices auto-hébergées** par Fontsource, sous-ensemble latin. Bricolage Grotesque et Special Elite sont préchargées ; Reenie Beanie, décorative, ne l'est pas. Aucune n'a l'espace fine insécable : `displaySeaLevel` la remplace par une espace insécable.
 - **Grain** : une tuile PNG de 30 ko (`scripts/build-grain.ts`) dans le fond du `body`, sans mélange de calques.
