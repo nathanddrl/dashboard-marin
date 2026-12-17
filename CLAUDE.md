@@ -18,13 +18,14 @@ Voir `docs/architecture.md`.
 - `pipeline/` (Python, uv) prépare les données hors ligne. Aucun asset de plus de 10 Mo sans accord.
 - Le rendu ne touche jamais au DOM de l'UI, `ui/` ne touche jamais à Three.js. Seul canal : `shared/`, avec `AppState` (des `Store` typés) pour ce qui a une valeur courante et `EventBus<AppEvents>` pour les faits ponctuels (ADR 0004).
 - Une seule boucle : `renderer.setAnimationLoop` dans `core/loop.ts`. Aucun `requestAnimationFrame` (ESLint l'interdit).
+- Thème : couleurs, polices, tailles et espacements dans `src/shared/theme/tokens.ts`, en variables CSS pour l'UI et en constantes TS pour le rendu. Aucune couleur ailleurs, un test le vérifie.
 - Tout ce qui alloue du GPU expose `dispose()`, idempotent. Aucune fuite au changement de moment.
 - Fichiers courts, une responsabilité, exports nommés, pas de barrel, alias `@/`.
 
 ## Ajouter une couche
 
 1. Créer `src/layers/<nom>/<nom>-layer.ts` implémentant `Layer` (`layers/layer.ts`).
-2. Renseigner `meta` en entier : `source`, `license`, `attribution`, `updatedAt` (ISO), `nature` (`measured | modeled | predicted`). Ajouter `note` si une nuance manque (sources mêlées, lissage).
+2. Renseigner `meta` en entier : `source`, `license`, `attribution`, `updatedAt` (ISO), `nature` (`measured | modeled | predicted`). Ajouter `note` si une nuance manque (sources mêlées, lissage) et `measuredShare` si la part mesurée est connue. L'UI affiche ces champs, jamais un texte en dur.
 3. Libérer géométries, matériaux et textures dans `dispose()`.
 4. L'enregistrer via `LayerRegistry.register` depuis `experience/`. Ne jamais modifier `core/` pour une couche.
 5. Ajouter un test sans GPU pour ce qui s'y prête.
@@ -32,6 +33,16 @@ Voir `docs/architecture.md`.
 ## Règle d'honnêteté des données
 
 Toute couche déclare sa provenance et sa nature. Une donnée modélisée ou prédite n'est jamais présentée comme mesurée. Pas de donnée inventée ni lissée sans le dire.
+
+## Direction visuelle
+
+Carnet de plongée : `docs/design/direction-visuelle.md`, ADR 0005.
+
+- **Règle d'or : le DIY habille l'interface, jamais la donnée.** Globe, chiffres et légendes restent nets ; papier, ruban, tampons et annotations vivent autour et ne les recouvrent pas.
+- Deux encres seulement : bleu riso et orange bouée. Orange réservé au texte de 24 px et plus, aux tampons et aux repères, et jamais seul porteur d'une information.
+- Machine à écrire à 13 px minimum, manuscrit à 24 px minimum et toujours doublé d'un texte normal.
+- Peu d'éléments collés par écran. La fiche de plongée ne contient aucun élément focusable (ordre mobile).
+- Ne pas poser `overflow`, `transform` ou `filter` sur un parent du canvas : la découpe doit pouvoir s'enlever.
 
 ## Conventions git
 
