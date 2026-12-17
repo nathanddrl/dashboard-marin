@@ -9,6 +9,8 @@ export interface LayerMeta {
   /** Date ISO 8601 de la dernière mise à jour des données. */
   readonly updatedAt: string
   readonly nature: DataNature
+  /** Nuance que `nature` seule ne dit pas : sources mêlées, lissage, limites connues. */
+  readonly note?: string
 }
 
 const TEXT_FIELDS = ['source', 'license', 'attribution', 'updatedAt'] as const
@@ -28,6 +30,10 @@ export function validateMeta(input: unknown): LayerMeta {
   }
   if (!DATA_NATURES.includes(record['nature'] as DataNature)) {
     throw new Error(`meta.nature: ${DATA_NATURES.join(' | ')} requis`)
+  }
+  const note = record['note']
+  if (note !== undefined && (typeof note !== 'string' || note.trim() === '')) {
+    throw new Error('meta.note: chaîne non vide requise si présente')
   }
   return input as LayerMeta
 }

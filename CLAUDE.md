@@ -15,7 +15,8 @@ Vite + TypeScript strict, vanilla. Three.js via `three/webgpu` (`WebGPURenderer`
 Voir `docs/architecture.md`.
 
 - `core/` renderer, boucle, caméra, resize, cycle de vie. `globe/` la planète. `layers/` couches de données. `experience/` les moments. `ui/` DOM. `data/` chargement et formats. `shared/` types et utilitaires.
-- Le rendu ne touche jamais au DOM de l'UI, `ui/` ne touche jamais à Three.js. Seul canal : `EventBus<AppEvents>` (`shared/`).
+- `pipeline/` (Python, uv) prépare les données hors ligne. Aucun asset de plus de 10 Mo sans accord.
+- Le rendu ne touche jamais au DOM de l'UI, `ui/` ne touche jamais à Three.js. Seul canal : `shared/`, avec `AppState` (des `Store` typés) pour ce qui a une valeur courante et `EventBus<AppEvents>` pour les faits ponctuels (ADR 0004).
 - Une seule boucle : `renderer.setAnimationLoop` dans `core/loop.ts`. Aucun `requestAnimationFrame` (ESLint l'interdit).
 - Tout ce qui alloue du GPU expose `dispose()`, idempotent. Aucune fuite au changement de moment.
 - Fichiers courts, une responsabilité, exports nommés, pas de barrel, alias `@/`.
@@ -23,7 +24,7 @@ Voir `docs/architecture.md`.
 ## Ajouter une couche
 
 1. Créer `src/layers/<nom>/<nom>-layer.ts` implémentant `Layer` (`layers/layer.ts`).
-2. Renseigner `meta` en entier : `source`, `license`, `attribution`, `updatedAt` (ISO), `nature` (`measured | modeled | predicted`).
+2. Renseigner `meta` en entier : `source`, `license`, `attribution`, `updatedAt` (ISO), `nature` (`measured | modeled | predicted`). Ajouter `note` si une nuance manque (sources mêlées, lissage).
 3. Libérer géométries, matériaux et textures dans `dispose()`.
 4. L'enregistrer via `LayerRegistry.register` depuis `experience/`. Ne jamais modifier `core/` pour une couche.
 5. Ajouter un test sans GPU pour ce qui s'y prête.

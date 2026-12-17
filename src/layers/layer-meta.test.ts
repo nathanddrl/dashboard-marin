@@ -34,4 +34,10 @@ describe('validateMeta', () => {
   it('refuse une nature inconnue', () => {
     expect(() => validateMeta({ ...valid, nature: 'guessed' })).toThrow('meta.nature')
   })
+
+  it('accepte une note et refuse une note vide ou non textuelle', () => {
+    expect(validateMeta({ ...valid, note: 'lissée' }).note).toBe('lissée')
+    expect(() => validateMeta({ ...valid, note: ' ' })).toThrow('meta.note')
+    expect(() => validateMeta({ ...valid, note: 3 })).toThrow('meta.note')
+  })
 })
