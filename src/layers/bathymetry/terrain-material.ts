@@ -16,6 +16,7 @@ import {
   vec3,
 } from 'three/tsl'
 import { COARSE_STEP } from '@/layers/bathymetry/height-texture'
+import { GLOBE_COLORS } from '@/shared/theme/tokens'
 
 /** Uniforms du relief. Partagés avec la couche, qui les met à jour. */
 export function createTerrainUniforms(initialScale: number) {
@@ -67,15 +68,23 @@ export function createTerrainMaterial(
 
   // Rampe provisoire neutre : du gris sombre des fosses au gris clair des sommets.
   const ground = toMeters(texture(heights, uv()))
-  const seabed = mix(color(0x55595c), color(0x8d9193), smoothstep(-8000, -200, ground))
-  const groundColor = mix(seabed, color(0xc9cbcc), smoothstep(-200, 4500, ground))
+  const seabed = mix(
+    color(GLOBE_COLORS.seabedDeep),
+    color(GLOBE_COLORS.seabedShallow),
+    smoothstep(-8000, -200, ground),
+  )
+  const groundColor = mix(seabed, color(GLOBE_COLORS.landHigh), smoothstep(-200, 4500, ground))
 
   // Eau là où le fond est sous le niveau. Bord adouci sur un pixel, côté mer seulement.
   const depth = seaLevel.sub(ground)
   const water = smoothstep(0, fwidth(depth).clamp(0.5, 400), depth)
   // Absorption : plus la colonne d'eau est haute, plus la teinte est sombre.
   const absorption = float(1).sub(depth.max(0).div(-2200).exp())
-  const waterColor = mix(color(0x7794a0), color(0x1f3a47), absorption)
+  const waterColor = mix(
+    color(GLOBE_COLORS.waterShallow),
+    color(GLOBE_COLORS.waterDeep),
+    absorption,
+  )
 
   const material = new MeshStandardNodeMaterial({ metalness: 0 })
   material.positionNode = positionLocal.mul(
