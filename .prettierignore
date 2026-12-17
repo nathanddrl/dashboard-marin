@@ -4,3 +4,4 @@ pnpm-lock.yaml
 coverage
 pipeline/.cache
 pipeline/.venv
+docs/design/ref

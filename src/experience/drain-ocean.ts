@@ -34,7 +34,7 @@ export class DrainOcean implements Moment {
       await layer.load()
       if (this.layer !== layer) return // sorti du moment pendant le chargement
       layer.attach(this.scene)
-      this.state.credits.set([{ label: 'Bathymétrie', source: layer.meta.source }])
+      this.state.credits.set([{ label: 'Bathymétrie', meta: layer.meta }])
       this.state.reliefStatus.set('ready')
     } catch (error) {
       if (this.layer !== layer) return

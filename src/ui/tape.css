@@ -1,0 +1,4 @@
+.tape {
+  background: var(--color-tape);
+  pointer-events: none;
+}

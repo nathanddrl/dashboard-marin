@@ -8,6 +8,7 @@ import { LayerRegistry } from '@/layers/layer-registry'
 import { DisposableStack, type Disposable } from '@/shared/dispose'
 import type { EventBus } from '@/shared/event-bus'
 import type { AppEvents } from '@/shared/events'
+import { GLOBE_COLORS } from '@/shared/theme/tokens'
 
 const STATS_INTERVAL_S = 0.5
 
@@ -40,7 +41,7 @@ export async function createApp(
 
   const scene = new Scene()
   const sun = createCameraLight(options.lightOffsetDeg)
-  scene.add(sun.light, new AmbientLight(0xffffff, 0.35))
+  scene.add(sun.light, new AmbientLight(GLOBE_COLORS.light, 0.35))
 
   const rig = stack.add(createCameraRig(renderer.domElement))
   const stopResize = observeResize(container, renderer, rig.camera)

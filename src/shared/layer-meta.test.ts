@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateMeta, type LayerMeta } from '@/layers/layer-meta'
+import { validateMeta, type LayerMeta } from '@/shared/layer-meta'
 
 const valid: LayerMeta = {
   source: 'GEBCO',
@@ -39,5 +39,13 @@ describe('validateMeta', () => {
     expect(validateMeta({ ...valid, note: 'lissée' }).note).toBe('lissée')
     expect(() => validateMeta({ ...valid, note: ' ' })).toThrow('meta.note')
     expect(() => validateMeta({ ...valid, note: 3 })).toThrow('meta.note')
+  })
+
+  it('accepte une part mesurée entre 0 et 1, et rien d’autre', () => {
+    expect(validateMeta({ ...valid, measuredShare: 0.3 }).measuredShare).toBe(0.3)
+    expect(validateMeta({ ...valid, measuredShare: 0 }).measuredShare).toBe(0)
+    for (const measuredShare of [-0.1, 1.1, 30, NaN, '0.3']) {
+      expect(() => validateMeta({ ...valid, measuredShare })).toThrow('meta.measuredShare')
+    }
   })
 })

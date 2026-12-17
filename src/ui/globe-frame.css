@@ -1,0 +1,41 @@
+.globe {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.globe__sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-sheet);
+}
+
+/* Ne pas poser d'overflow, de transform ni de filter sur un parent : ADR 0005. */
+.globe__view {
+  position: absolute;
+  inset: 0;
+}
+
+.globe__view--cutout {
+  inset: 2%;
+  clip-path: circle(50%);
+}
+
+.globe__tape-start,
+.globe__tape-end {
+  position: absolute;
+  width: 18%;
+  height: clamp(18px, 4%, 26px);
+}
+
+.globe__tape-start {
+  top: 8%;
+  left: 8%;
+  transform: rotate(-28deg);
+}
+
+.globe__tape-end {
+  right: 4%;
+  bottom: 12%;
+  transform: rotate(-22deg);
+}

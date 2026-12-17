@@ -1,0 +1,5 @@
+.source-note__line {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}

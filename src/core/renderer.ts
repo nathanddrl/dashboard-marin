@@ -16,7 +16,7 @@ export async function createRenderer(
 ): Promise<RendererHandle> {
   const renderer = new WebGPURenderer({ antialias: true, forceWebGL: options.forceWebGL })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-  renderer.setClearColor(0x0b0d10)
+  // Sans couleur de fond, le canvas reste transparent : le globe se pose sur le papier.
   container.appendChild(renderer.domElement)
   await renderer.init()
   // Les types de three n'exposent pas ce drapeau, il existe bien à l'exécution.

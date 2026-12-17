@@ -11,6 +11,8 @@ export interface LayerMeta {
   readonly nature: DataNature
   /** Nuance que `nature` seule ne dit pas : sources mêlées, lissage, limites connues. */
   readonly note?: string
+  /** Part du domaine couvert qui repose sur des mesures directes, de 0 à 1, si on la connaît. */
+  readonly measuredShare?: number
 }
 
 const TEXT_FIELDS = ['source', 'license', 'attribution', 'updatedAt'] as const
@@ -34,6 +36,10 @@ export function validateMeta(input: unknown): LayerMeta {
   const note = record['note']
   if (note !== undefined && (typeof note !== 'string' || note.trim() === '')) {
     throw new Error('meta.note: chaîne non vide requise si présente')
+  }
+  const share = record['measuredShare']
+  if (share !== undefined && !(typeof share === 'number' && share >= 0 && share <= 1)) {
+    throw new Error('meta.measuredShare: nombre entre 0 et 1 requis si présent')
   }
   return input as LayerMeta
 }

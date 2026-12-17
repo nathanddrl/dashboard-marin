@@ -1,4 +1,5 @@
 import { DirectionalLight, Vector3, type Camera } from 'three/webgpu'
+import { GLOBE_COLORS } from '@/shared/theme/tokens'
 
 /** Écart par défaut entre l'axe de vue et la lumière, en degrés. */
 export const DEFAULT_LIGHT_OFFSET_DEG = 40
@@ -25,7 +26,7 @@ export interface CameraLight {
  * et le relief garde ses ombres. Alignée sur le regard (0°), elle l'écraserait.
  */
 export function createCameraLight(offsetDeg = DEFAULT_LIGHT_OFFSET_DEG): CameraLight {
-  const light = new DirectionalLight(0xffffff, 2.5)
+  const light = new DirectionalLight(GLOBE_COLORS.light, 2.5)
   const direction = lightDirection(offsetDeg)
   return {
     light,
