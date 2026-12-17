@@ -1,0 +1,19 @@
+.notebook-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-m);
+  color: var(--color-ink-blue);
+}
+
+.notebook-title__name {
+  margin: 0;
+  font: 800 var(--text-title) / 1.1 var(--font-title);
+  letter-spacing: -0.02em;
+  text-shadow: 2px 2px 0 var(--color-ink-orange-offset);
+}
+
+.notebook-title__note {
+  margin: 0;
+  font: var(--text-hand) / 1 var(--font-hand);
+}
