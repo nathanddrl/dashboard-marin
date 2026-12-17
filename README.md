@@ -4,7 +4,7 @@ Un globe 3D immersif qui met en scène les vraies données de l'océan.
 On vide la mer pour voir le relief caché, on regarde la planète respirer, puis on plonge vers les espèces.
 Le visuel passe avant l'utilité ; les données restent honnêtes (source, licence, nature affichées).
 
-Nom de travail. État : carte C0 (socle), globe provisoire.
+Nom de travail. État : carte C1, relief GEBCO et niveau de la mer réglable.
 
 ## Prérequis
 

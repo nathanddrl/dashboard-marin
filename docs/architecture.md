@@ -6,13 +6,16 @@
 flowchart LR
   main[main.ts] --> core
   main --> ui
-  core --> globe
   core --> layers
   experience --> layers
   experience --> core
   layers --> data
+  layers --> globe
   core -. événements .-> bus((EventBus))
   ui -. événements .-> bus
+  experience -. état .-> state((AppState))
+  layers -. état .-> state
+  ui -. état .-> state
   core --> shared
   globe --> shared
   layers --> shared
@@ -22,14 +25,15 @@ flowchart LR
 | Dossier       | Rôle                                                              |
 | ------------- | ----------------------------------------------------------------- |
 | `core/`       | Renderer, boucle unique, caméra, resize, cycle de vie (`app.ts`)  |
-| `globe/`      | La planète                                                        |
+| `globe/`      | Repère commun de la planète : rayon, échelle du relief            |
 | `layers/`     | Contrat `Layer`, `LayerMeta`, `LayerRegistry`, couches de données |
 | `experience/` | Les moments et leur enchaînement                                  |
 | `ui/`         | DOM par-dessus le canvas                                          |
+| `pipeline/`   | Hors de `src/` : scripts Python qui préparent les données         |
 | `data/`       | Chargement et formats                                             |
-| `shared/`     | Types, bus d'événements, utilitaires                              |
+| `shared/`     | Types, bus d'événements, état partagé (`Store`), utilitaires      |
 
-Frontière : le rendu (`core`, `globe`, `layers`) ne touche jamais au DOM de l'UI, et `ui` ne touche jamais à Three.js. Ils ne se parlent que par `EventBus<AppEvents>` (`shared/`).
+Frontière : le rendu (`core`, `globe`, `layers`) ne touche jamais au DOM de l'UI, et `ui` ne touche jamais à Three.js. Ils ne se parlent que par `shared/` : `AppState` (des `Store` typés) pour ce qui a une valeur courante, `EventBus<AppEvents>` pour les faits ponctuels. Voir `docs/decisions/0004-etat-partage.md`.
 
 ## Flux de données
 
@@ -37,7 +41,8 @@ Frontière : le rendu (`core`, `globe`, `layers`) ne touche jamais au DOM de l'U
 2. Une couche (`Layer`) le transforme en objets Three.js (`load`, `attach`).
 3. La boucle unique (`core/loop.ts`) appelle `update(time, delta)` sur chaque couche du registre.
 4. Le rendu publie des événements (`renderer:ready`, `frame:stats`) ; l'UI les écoute.
+5. L'UI écrit le niveau de la mer dans `AppState` ; la couche bathymétrique le lit à chaque image.
 
 ## Cycle de vie
 
-`createApp` empile ses ressources dans une `DisposableStack` : renderer, resize, contrôles, globe, registre, boucle. `app.dispose()` libère tout dans l'ordre inverse. Une couche suit `load` -> `attach` -> `update*` -> `dispose` (idempotent). Un moment charge ses couches à l'entrée et les libère à la sortie. En dev, le HMR appelle `dispose` avant de recharger.
+`createApp` empile ses ressources dans une `DisposableStack` : renderer, contrôles, resize, registre, boucle. Il expose `layers` et `scene` : `experience/` y enregistre et y attache les couches. `app.dispose()` libère tout dans l'ordre inverse. Une couche suit `load` -> `attach` -> `update*` -> `dispose` (idempotent). Un moment charge ses couches à l'entrée et les libère à la sortie. En dev, le HMR appelle `dispose` avant de recharger.
