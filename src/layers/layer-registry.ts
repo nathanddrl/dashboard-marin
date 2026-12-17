@@ -1,5 +1,5 @@
 import type { Layer } from '@/layers/layer'
-import { validateMeta } from '@/layers/layer-meta'
+import { validateMeta } from '@/shared/layer-meta'
 
 /** Registre des couches actives. Garantit l'unicité des ids et la libération groupée. */
 export class LayerRegistry {

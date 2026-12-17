@@ -1,5 +1,5 @@
 import type { Scene } from 'three/webgpu'
-import type { LayerMeta } from '@/layers/layer-meta'
+import type { LayerMeta } from '@/shared/layer-meta'
 
 /**
  * Contrat unique d'une couche de données. Ajouter une couche ne modifie jamais le cœur.

@@ -1,12 +1,13 @@
+import type { LayerMeta } from '@/shared/layer-meta'
 import { clampSeaLevel } from '@/shared/sea-level'
 import { Store } from '@/shared/store'
 
 export type ReliefStatus = 'loading' | 'ready' | 'error'
 
-/** Mention de source affichée par l'UI. `source` vient toujours de la meta de la couche. */
+/** Donnée affichée à l'écran. L'UI lit source, nature et part mesurée dans `meta`, jamais en dur. */
 export interface Credit {
   readonly label: string
-  readonly source: string
+  readonly meta: LayerMeta
 }
 
 /** État partagé entre le rendu et l'UI. */

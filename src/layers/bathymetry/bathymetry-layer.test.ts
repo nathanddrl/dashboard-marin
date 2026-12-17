@@ -6,7 +6,7 @@ import {
   BathymetryLayer,
   type BathymetryOptions,
 } from '@/layers/bathymetry/bathymetry-layer'
-import { validateMeta } from '@/layers/layer-meta'
+import { validateMeta } from '@/shared/layer-meta'
 import { createAppState } from '@/shared/app-state'
 
 const map: HeightMap = { width: 4, height: 2, heights: new Int16Array(8) }
@@ -25,6 +25,8 @@ describe('BathymetryLayer', () => {
     expect(validateMeta(meta)).toBe(meta)
     expect(meta.nature).toBe('modeled')
     expect(meta.note).toContain('mesures directes')
+    // La note et le champ disent la même chose.
+    expect(meta.note).toContain(`${String((meta.measuredShare ?? 0) * 100)} %`)
     expect(meta.attribution).toContain('doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa')
   })
 

@@ -106,7 +106,7 @@ export function mountSeaLevelControl(parent: HTMLElement, state: AppState): Disp
       status === 'ready'
         ? state.credits
             .get()
-            .map(({ label, source }) => `${label} : ${source}`)
+            .map(({ label, meta }) => `${label} : ${meta.source}`)
             .join(', ')
         : STATUS_TEXT[status]
   }
