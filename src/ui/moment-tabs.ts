@@ -8,9 +8,9 @@ interface MomentTab {
 
 /** Les trois moments du projet. Seul le premier existe. */
 export const MOMENT_TABS: readonly MomentTab[] = [
-  { label: '1 · Vider l’océan', state: 'current' },
-  { label: '2 · Planète vivante', state: 'soon' },
-  { label: '3 · Plongée', state: 'soon' },
+  { label: '1\u00a0·\u00a0Vider l’océan', state: 'current' },
+  { label: '2\u00a0·\u00a0Planète vivante', state: 'soon' },
+  { label: '3\u00a0·\u00a0Plongée', state: 'soon' },
 ]
 
 /**

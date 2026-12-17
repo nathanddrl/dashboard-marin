@@ -1,0 +1,75 @@
+.notebook {
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px var(--space-xl) var(--space-l);
+}
+
+.notebook__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.notebook__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--space-xl);
+}
+
+/* Le globe s'arrête à la hauteur de l'écran, moins le header. */
+.notebook .globe {
+  width: min(100%, 720px, 100svh - 140px);
+  margin: 0 auto;
+}
+
+.notebook__column {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  /* Le tampon dépasse du haut de la fiche. */
+  padding-top: var(--space-l);
+}
+
+@media (width < 960px) {
+  .notebook {
+    padding: 12px var(--space-m) var(--space-l);
+  }
+
+  .notebook__header {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .notebook__header .moments {
+    width: 100%;
+  }
+
+  .notebook__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Reste de la hauteur une fois header et règle posés : la règle garde sa place à l'écran. */
+  .notebook .globe {
+    width: min(100%, 100svh - 332px);
+    min-width: 200px;
+  }
+
+  .notebook__column {
+    gap: 44px;
+    padding-top: 0;
+  }
+
+  /*
+   * La règle passe avant la fiche, sous le globe qu'elle vide. L'ordre du clavier reste juste
+   * parce que la fiche n'a rien de focusable (ADR 0005).
+   */
+  .notebook__controls {
+    order: -1;
+  }
+}

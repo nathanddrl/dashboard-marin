@@ -4,9 +4,8 @@
 
 /* Le grain est peint une fois dans le fond : rien à recomposer quand le globe bouge. */
 body {
-  height: 100vh;
+  min-height: 100svh;
   margin: 0;
-  overflow: hidden;
   background: url('@/ui/assets/paper-grain.png') 0 0 / 192px;
   color: var(--color-graphite);
   font-family: var(--font-body);

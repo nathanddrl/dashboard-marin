@@ -1,0 +1,14 @@
+.sea-level-readout {
+  display: none;
+}
+
+@media (width < 960px) {
+  .sea-level-readout {
+    display: block;
+    /* Deux lignes réservées : la page ne saute pas quand la phrase s'allonge. */
+    min-height: 2.8em;
+    margin: 12px 0 0;
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+}

@@ -5,6 +5,8 @@
     var(--color-sheet) 0 29px,
     var(--color-sheet-line) 29px 30px
   );
+  /* Les lignes passent sous le texte, jamais à travers. */
+  background-position-y: 12px;
   font-size: var(--text-body);
   line-height: 30px;
   transform: rotate(-1deg);
