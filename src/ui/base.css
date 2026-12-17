@@ -1,0 +1,7 @@
+@import '@fontsource/bricolage-grotesque/latin-800.css';
+@import '@fontsource/special-elite/latin-400.css';
+@import '@fontsource/reenie-beanie/latin-400.css';
+
+body {
+  font-family: var(--font-body);
+}

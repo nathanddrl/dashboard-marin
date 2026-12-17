@@ -1,3 +1,4 @@
+import '@/ui/base.css'
 import { createApp } from '@/core/app'
 import { DrainOcean } from '@/experience/drain-ocean'
 import { createAppState } from '@/shared/app-state'
