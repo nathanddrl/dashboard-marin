@@ -11,7 +11,6 @@ import { createMomentTabs } from '@/ui/moment-tabs'
 import { createNotebookTitle } from '@/ui/notebook-header'
 import { mountSeaLevelAnnouncement } from '@/ui/sea-level-note'
 import { mountSourceNote } from '@/ui/source-note'
-import { mountTouchHint } from '@/ui/touch-hint'
 
 export interface Notebook extends Disposable {
   /** Conteneur du canvas, à remettre à `core/`. */
@@ -27,7 +26,6 @@ export function mountNotebook(parent: HTMLElement, state: AppState): Notebook {
 
   const main = element('main', 'notebook__main')
   const globe = createGlobeFrame()
-  stack.add(mountTouchHint(globe.root, globe.host))
   const column = element('div', 'notebook__column')
   const controls = element('div', 'notebook__controls')
   stack.add(mountDepthRuler(controls, state))
