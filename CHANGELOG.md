@@ -22,7 +22,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Test qui refuse toute couleur hors du thème.
 - Ligne de rivage orange, d'épaisseur constante, sur les côtes franches.
 - Teinte propre au fond que la mer a découvert.
-- Indication « deux doigts » au premier geste tactile sur le globe.
+- Volet mobile qui contient la fiche de plongée et la source.
 - Nature de la donnée écrite en clair dans la fiche de plongée.
 
 ### Changed
@@ -36,7 +36,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Fixed
 
-- Un doigt sur le globe fait défiler la page ; deux doigts le tournent et le zooment.
+- Sur mobile, un doigt posé sur le globe ne bloque plus le défilement : tout tient dans un seul écran.
 - La rotation du globe ralentit quand on zoome : un même geste déplace l'image d'autant.
 
 ### Removed

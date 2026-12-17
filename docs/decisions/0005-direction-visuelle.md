@@ -19,9 +19,17 @@ L'interface de C1 était provisoire. La direction retenue est le carnet d'un plo
 - Mer vidée, la surface rentre jusqu'à 3,3 % du rayon. Le champ est calculé sur ce cas (`core/framing.ts`), donc environ 3 % du bord est rogné au niveau 0.
 - **La découpe doit rester dissociable.** Au moment 3 (plongée), elle se décollera pour passer en plein écran, sans doute avec une transition en C3.3. Elle tient donc à la seule classe `globe__view--cutout`. Papier et rubans sont des frères du conteneur du canvas, et aucun parent ne doit recevoir `overflow`, `transform`, `filter` ou `clip-path`. `observeResize` suit déjà la taille du conteneur.
 
-## Ordre sur mobile
+## Mobile : un seul écran
 
-La règle passe avant la fiche avec CSS `order`, pour voir l'océan se vider pendant le geste. Le globe cède de la hauteur pour qu'elle reste à l'écran. L'ordre du clavier reste juste **tant que la fiche n'a aucun élément focusable**. Si elle en gagne un, changer l'ordre du DOM.
+Révisé en C3.2 après essai sur téléphone. La première version faisait défiler la page et plaçait la règle avant la fiche avec CSS `order`. Un doigt sur le globe bloquait alors le défilement ; céder ce doigt à la page et tourner à deux doigts marchait, mais se déplacer devenait pénible.
+
+Sous 960 px, l'écran se comporte comme une application de carte (`docs/captures/c3-2/mobile-volet.jpg`) :
+
+- **Header compact, globe et règle tiennent dans `100svh`**, la hauteur avec les barres du navigateur affichées. La page ne défile pas. Le globe cède de la hauteur, jamais la règle. Téléphone couché : globe à gauche, règle et volet à droite.
+- **La fiche et la source sont dans un volet** (`ui/dive-drawer.ts`) ouvert par un vrai bouton. Fermé, il montre « niveau · annotation ». Ouvert, il recouvre la règle et une partie du globe ; sur un écran court, c'est son contenu qui défile. Échap le ferme, et revenir à la règle au clavier aussi, puisqu'il la cache. Sans animation avant C3.3.
+- **Gestes** : un doigt tourne, deux doigts zooment.
+- **L'ordre du DOM est l'ordre vu**, sans `order`. Au passage du seuil, `notebook.ts` déplace la fiche et la source dans le DOM : avant et après la règle sur bureau, dans le volet sur mobile. La règle ne bouge pas, pour ne pas perdre le focus.
+- **L'annonce de l'annotation** aux lecteurs d'écran est posée près de la règle : dans un volet fermé, elle serait muette.
 
 ## Seuils de l'annotation
 

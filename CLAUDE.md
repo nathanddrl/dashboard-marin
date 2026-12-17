@@ -42,7 +42,7 @@ Carnet de plongée : `docs/design/direction-visuelle.md`, ADR 0005.
 - **Le style ne fait jamais mentir la donnée** (ADR 0006) : pas de couleur, d'arc ni de ligne qui suggère une information absente. Pas d'effet en espace écran sur le globe ; la trame riso est réservée à l'interface.
 - Deux encres seulement : bleu riso et orange bouée. Orange réservé aux tampons, repères, lignes et décor : sur le papier il ne fait que 2,7:1, donc jamais de texte orange porteur d'information. Ce que dit un tampon est aussi écrit en clair, à l'écran.
 - Machine à écrire à 13 px minimum, manuscrit à 24 px minimum et toujours doublé d'un texte normal.
-- Peu d'éléments collés par écran. La fiche de plongée ne contient aucun élément focusable (ordre mobile).
+- Peu d'éléments collés par écran. Sur mobile, tout tient dans `100svh` sans défilement ; l'ordre du DOM est l'ordre vu, jamais de CSS `order` (ADR 0005).
 - Ne pas poser `overflow`, `transform` ou `filter` sur un parent du canvas : la découpe doit pouvoir s'enlever.
 
 ## Conventions git
