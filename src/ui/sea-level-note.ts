@@ -22,24 +22,33 @@ export function describeSeaLevel(level: number): string {
   return text
 }
 
-/**
- * Annotation manuscrite, doublée d'un texte normal pour les lecteurs d'écran, annoncé seulement
- * quand la phrase change.
- */
+/** Annotation manuscrite de la fiche, masquée aux lecteurs d'écran : voir l'annonce. */
 export function mountSeaLevelNote(parent: HTMLElement, state: AppState): Disposable {
-  const root = element('div', 'sea-level-note')
-  const hand = element('p', 'sea-level-note__hand')
-  hand.setAttribute('aria-hidden', 'true')
-  const plain = element('p', 'visually-hidden')
-  plain.setAttribute('role', 'status')
-  root.append(hand, plain)
-  parent.append(root)
+  const root = element('p', 'sea-level-note')
+  root.setAttribute('aria-hidden', 'true')
+  return mountPhrase(root, parent, state, (text) => text)
+}
 
+/**
+ * La même annotation en texte normal, pour les lecteurs d'écran, annoncée quand la phrase change.
+ * Posée près de la règle et non dans la fiche, qu'un volet fermé rendrait muette.
+ */
+export function mountSeaLevelAnnouncement(parent: HTMLElement, state: AppState): Disposable {
+  const root = element('p', 'visually-hidden')
+  root.setAttribute('role', 'status')
+  return mountPhrase(root, parent, state, (text) => `À ce niveau, ${text}.`)
+}
+
+function mountPhrase(
+  root: HTMLElement,
+  parent: HTMLElement,
+  state: AppState,
+  phrase: (text: string) => string,
+): Disposable {
+  parent.append(root)
   const off = state.seaLevel.subscribe((level) => {
-    const text = describeSeaLevel(level)
-    if (hand.textContent === text) return
-    hand.textContent = text
-    plain.textContent = `À ce niveau, ${text}.`
+    const text = phrase(describeSeaLevel(level))
+    if (root.textContent !== text) root.textContent = text
   })
   return {
     dispose: () => {

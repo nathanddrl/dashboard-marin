@@ -17,11 +17,11 @@ Le carnet perso d'un plongeur qui aurait exploré toute la planète : données c
 | Matière    | Kraft         | `#CDB48A`                    | papiers déchirés, onglet actif, règle               |
 | Encre 1    | Bleu riso     | `#2F4FA0`                    | titres, annotations, trame, boutons                 |
 | Encre 2    | Orange bouée  | `#F0642E`                    | tampons, repères, curseur, ce qui révèle (dorsales) |
-| Photo      | Fond photo    | `#0F3341`                    | découpes « photo », eau du globe                    |
+| Photo      | Fond photo    | `#0F3341`                    | découpes « photo », eau profonde du globe           |
 | Texte      | Graphite      | `#2B2A28`                    | texte courant                                       |
 | Ruban      | Ruban adhésif | `rgba(233, 217, 166, 0.8)`   | bandes de scotch                                    |
 
-Contrastes : bleu riso sur papier ≈ 7:1 (texte OK à toute taille). Orange bouée sur papier ≈ 3:1 : réservé au texte ≥ 24 px, aux tampons et aux éléments décoratifs ; une information portée par un tampon a toujours un équivalent texte accessible.
+Contrastes : bleu riso sur papier 6,5:1 (texte OK à toute taille). Orange bouée sur papier 2,7:1 : sous le seuil AA à toutes les tailles. Jamais de texte orange porteur d'information ; l'orange est réservé aux tampons, aux repères, aux lignes et au décor. Ce que dit un tampon est toujours écrit en clair et visible à côté.
 
 ## Typographie
 
@@ -50,7 +50,7 @@ Garde-fou anti-scrapbook : deux encres seulement, peu d'éléments collés par �
 - Centre : le globe, comme découpé et collé dans le carnet (liseré papier autour, deux bandes de ruban). Le rendu 3D reste net.
 - Colonne droite : fiche de plongée (niveau de la mer en direct, source, part mesurée lue dans `meta.measuredShare`, annotation manuscrite qui change selon ce qui se découvre), tampon de nature de la donnée, règle de profondeur (curseur sur une règle kraft, repères 0, -200, -4 000, -11 000 m et graduations placés aux vraies profondeurs de la course quadratique, pas espacés régulièrement), mention de source lue dans `meta.note`.
 - Annotation, cinq phrases : tout est encore sous l'eau ; les plateaux continentaux affleurent ; les dorsales sortent de l'eau ; il ne reste que les fosses ; même les fosses sont à sec (sous -10 475 m, point le plus bas de l'asset). Seuils calibrés en C3.1 sur la part du fond découverte.
-- Mobile : globe, règle, ligne courte « niveau · annotation », puis fiche. Le globe adapte sa taille à la hauteur pour garder la règle à l'écran (375 x 667).
+- Mobile : un seul écran sans défilement. Header compact, globe, règle, puis la fiche et la source repliées dans un volet qui affiche « niveau · annotation » quand il est fermé. Le globe adapte sa taille à la hauteur.
 - Le globe est découpé dans un disque de papier fixe ; on zoome à l'intérieur, zoom minimal = disque rempli. La découpe reste dissociable pour un futur plein écran (plongée).
 
 _Correctifs du 17/12 (plan C3.1) : la maquette disait « le reste est estimé par satellite », inexact (≈ 54 % prédit par satellite, le reste interpolé ou mixte) ; ses graduations régulières mentaient sur la course quadratique. Après C3.1, la référence vivante est `docs/design/direction-visuelle.md` dans le dépôt._

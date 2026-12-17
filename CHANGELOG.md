@@ -20,6 +20,10 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Écran d'accueil : header, onglets des moments, globe découpé, fiche de plongée, tampon de nature, règle de profondeur, annotation qui suit le niveau de la mer.
 - Champ optionnel `measuredShare` dans `LayerMeta`.
 - Test qui refuse toute couleur hors du thème.
+- Ligne de rivage orange, d'épaisseur constante, sur les côtes franches.
+- Teinte propre au fond que la mer a découvert.
+- Volet mobile qui contient la fiche de plongée et la source.
+- Nature de la donnée écrite en clair dans la fiche de plongée.
 
 ### Changed
 
@@ -28,9 +32,11 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Le canvas est transparent et le globe remplit sa découpe ; le recul s'arrête à ce cadrage.
 - Le curseur du niveau de la mer devient une règle graduée, au comportement inchangé.
 - `LayerMeta` passe de `layers/` à `shared/`.
+- Le globe prend les matières du carnet : terres kraft et papier, eau du fond photo.
 
 ### Fixed
 
+- Sur mobile, un doigt posé sur le globe ne bloque plus le défilement : tout tient dans un seul écran.
 - La rotation du globe ralentit quand on zoome : un même geste déplace l'image d'autant.
 
 ### Removed

@@ -8,3 +8,13 @@
   font: var(--text-small) / 1.2 var(--font-body);
   pointer-events: none;
 }
+
+/* En bas, il cacherait le volet : il va dans le coin vide à côté du globe. */
+@media (width < 960px) {
+  .dev-badge {
+    top: 100px;
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+}

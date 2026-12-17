@@ -26,7 +26,8 @@ export interface CameraLight {
  * et le relief garde ses ombres. Alignée sur le regard (0°), elle l'écraserait.
  */
 export function createCameraLight(offsetDeg = DEFAULT_LIGHT_OFFSET_DEG): CameraLight {
-  const light = new DirectionalLight(GLOBE_COLORS.light, 2.5)
+  // Intensité pi : une surface mate face à la lumière rend la teinte exacte du thème.
+  const light = new DirectionalLight(GLOBE_COLORS.light, Math.PI)
   const direction = lightDirection(offsetDeg)
   return {
     light,

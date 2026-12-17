@@ -17,3 +17,20 @@
   margin: 0;
   font: var(--text-hand) / 1 var(--font-hand);
 }
+
+@media (width < 960px) {
+  .notebook-title__name {
+    font-size: var(--text-heading);
+  }
+
+  .notebook-title {
+    gap: 0 var(--space-s);
+  }
+}
+
+/* Trop petit pour les deux : la note ferait une ligne de plus, prise sur le globe. */
+@media (width < 350px), (width < 960px) and (height < 500px) {
+  .notebook-title__note {
+    display: none;
+  }
+}

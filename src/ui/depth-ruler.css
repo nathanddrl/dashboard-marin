@@ -126,8 +126,37 @@
   margin: 0;
 }
 
-/* Sur mobile, la ligne sous la règle donne déjà le niveau. */
+/* Sur mobile, titre et libellé partagent une ligne et le niveau se lit sur le volet. */
 @media (width < 960px) {
+  .depth-ruler {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .depth-ruler__head {
+    margin: 0 0 12px;
+    font-size: var(--text-small);
+  }
+
+  .depth-ruler__body {
+    flex: 0 0 100%;
+  }
+
+  /* Posé sur la règle, encore inutilisable : le globe ne change pas de taille au chargement. */
+  .depth-ruler__status:not(:empty) {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    margin: 0;
+    padding: 0 12px;
+    background: var(--color-kraft);
+  }
+
   .depth-ruler__value {
     display: none;
   }

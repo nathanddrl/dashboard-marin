@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COVERED_RADIUS, framingFov, rotateSpeedFor } from '@/core/framing'
+import { COVERED_RADIUS, framingFov, rotateSpeedFor, touchSpeeds } from '@/core/framing'
 import info from '@/data/bathymetry/gebco-2026-4096x2048.json'
 import { DEFAULT_EXAGGERATION, reliefScale } from '@/globe/earth'
 
@@ -27,4 +27,27 @@ describe('rotateSpeedFor', () => {
     expect(rotateSpeedFor(2, 3)).toBeCloseTo(0.5)
     expect(rotateSpeedFor(1.5, 3)).toBeCloseTo(0.25)
   })
+})
+
+describe('touchSpeeds', () => {
+  const FOV = 34.5
+  const CANVAS = 330
+
+  it.each([3.25, 2, 1.5])('garde la surface sous le doigt à la distance %f', (distance) => {
+    const drag = 20
+    // OrbitControls : 2 pi par hauteur de canvas. Puis projection d'un point proche du centre.
+    const angle = ((2 * Math.PI * drag) / CANVAS) * touchSpeeds(distance, FOV).rotate
+    const view = Math.tan((FOV * Math.PI) / 360)
+    const x = Math.sin(angle) / ((distance - Math.cos(angle)) * view)
+    expect((x * CANVAS) / 2).toBeCloseTo(drag, 0)
+  })
+
+  it.each([3.25, 2, 1.6])(
+    'grossit le globe autant que les doigts s’écartent, depuis %f',
+    (from) => {
+      const spread = 1.05
+      const to = from * spread ** -touchSpeeds(from, FOV).zoom
+      expect((from - 1) / (to - 1)).toBeCloseTo(spread, 1)
+    },
+  )
 })

@@ -35,13 +35,24 @@
   padding-top: var(--space-l);
 }
 
+/* Un seul écran, sans défilement : le globe prend la place que laissent header et règle. */
 @media (width < 960px) {
+  /* Ni rebond ni rechargement quand un geste déborde du globe. */
+  html {
+    overscroll-behavior: none;
+  }
+
   .notebook {
-    padding: 12px var(--space-m) var(--space-l);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 100svh;
+    /* Place du volet fermé. */
+    padding: 12px var(--space-m) 76px;
   }
 
   .notebook__header {
-    gap: 10px;
+    gap: var(--space-s);
     margin-bottom: 12px;
   }
 
@@ -50,26 +61,64 @@
   }
 
   .notebook__main {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
   }
 
-  /* Reste de la hauteur une fois header et règle posés : la règle garde sa place à l'écran. */
+  /* 292 px : header, règle, volet fermé et leurs marges. Le globe cède, jamais la règle. */
   .notebook .globe {
-    width: min(100%, 100svh - 332px);
-    min-width: 200px;
+    width: min(100%, 100svh - 292px);
+    min-width: 180px;
+    margin: auto;
   }
 
   .notebook__column {
-    gap: 44px;
+    gap: 12px;
     padding-top: 0;
   }
+}
 
-  /*
-   * La règle passe avant la fiche, sous le globe qu'elle vide. L'ordre du clavier reste juste
-   * parce que la fiche n'a rien de focusable (ADR 0005).
-   */
-  .notebook__controls {
-    order: -1;
+/* Sur les plus petits écrans, la ligne du volet passe sur deux lignes. */
+@media (width < 350px) {
+  .notebook {
+    padding-bottom: 88px;
+  }
+
+  .notebook .globe {
+    width: min(100%, 100svh - 304px);
+  }
+}
+
+/* Téléphone couché : le globe à gauche, la règle et le volet à droite. */
+@media (width < 960px) and (height < 500px) and (orientation: landscape) {
+  .notebook {
+    padding-bottom: 12px;
+  }
+
+  .notebook__header {
+    flex-wrap: nowrap;
+  }
+
+  .notebook__header .moments {
+    width: auto;
+  }
+
+  .notebook__main {
+    flex-direction: row;
+    gap: var(--space-l);
+  }
+
+  .notebook .globe {
+    flex: none;
+    width: min(50%, 100svh - 80px);
+    margin: 0;
+  }
+
+  .notebook__column {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }

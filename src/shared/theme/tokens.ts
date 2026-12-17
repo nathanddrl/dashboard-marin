@@ -9,7 +9,7 @@ export const COLORS = {
   kraft: '#cdb48a',
   /** Encre 1, bleu riso : titres, annotations, focus. */
   inkBlue: '#2f4fa0',
-  /** Encre 2, orange bouée : texte de 24 px et plus, tampons et repères seulement. */
+  /** Encre 2, orange bouée : tampons, repères, lignes et décor, jamais un texte à lire. */
   inkOrange: '#f0642e',
   /** Décalage d'impression des grands titres. */
   inkOrangeOffset: 'rgb(240 100 46 / 0.55)',
@@ -18,14 +18,19 @@ export const COLORS = {
   tape: 'rgb(233 217 166 / 0.8)',
 } as const
 
-/** Couleurs du globe, reprises telles quelles de C1. Provisoires : C3.2 les remplacera. */
+/**
+ * Couleurs du globe : les matières du carnet, plus quelques teintes intermédiaires.
+ * Choix et captures : docs/decisions/0006-rendu-globe-carnet.md.
+ */
 export const GLOBE_COLORS = {
-  light: 0xffffff,
-  seabedDeep: 0x55595c,
-  seabedShallow: 0x8d9193,
-  landHigh: 0xc9cbcc,
-  waterShallow: 0x7794a0,
-  waterDeep: 0x1f3a47,
+  light: '#ffffff',
+  landLow: COLORS.kraft,
+  landHigh: COLORS.paper,
+  seabedShallow: '#d4dde2',
+  seabedDeep: '#98a8b8',
+  waterShallow: '#35697e',
+  waterDeep: COLORS.photo,
+  shoreline: COLORS.inkOrange,
 } as const
 
 export const FONTS = {

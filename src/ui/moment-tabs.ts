@@ -2,15 +2,16 @@ import '@/ui/moment-tabs.css'
 import { element } from '@/ui/element'
 
 interface MomentTab {
+  readonly number: number
   readonly label: string
   readonly state: 'current' | 'soon'
 }
 
 /** Les trois moments du projet. Seul le premier existe. */
 export const MOMENT_TABS: readonly MomentTab[] = [
-  { label: '1\u00a0·\u00a0Vider l’océan', state: 'current' },
-  { label: '2\u00a0·\u00a0Planète vivante', state: 'soon' },
-  { label: '3\u00a0·\u00a0Plongée', state: 'soon' },
+  { number: 1, label: 'Vider l’océan', state: 'current' },
+  { number: 2, label: 'Planète vivante', state: 'soon' },
+  { number: 3, label: 'Plongée', state: 'soon' },
 ]
 
 /**
@@ -20,10 +21,12 @@ export const MOMENT_TABS: readonly MomentTab[] = [
 export function createMomentTabs(): HTMLElement {
   const nav = element('nav', 'moments')
   nav.setAttribute('aria-label', 'Moments')
-  for (const { label, state } of MOMENT_TABS) {
+  for (const { number, label, state } of MOMENT_TABS) {
     const button = element('button', 'moments__tab')
     button.type = 'button'
-    button.append(element('span', 'moments__label', label))
+    const text = element('span', 'moments__label')
+    text.append(element('span', 'moments__number', `${String(number)}\u00a0·\u00a0`), label)
+    button.append(text)
     if (state === 'current') {
       button.setAttribute('aria-current', 'step')
     } else {

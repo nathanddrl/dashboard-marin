@@ -30,10 +30,19 @@
   font-size: var(--text-small);
 }
 
-@media (width < 640px) {
+/* Un téléphone n'a pas la largeur du numéro : chaque onglet tient en deux lignes. */
+@media (width < 640px), (width < 960px) and (height < 500px) {
   .moments__tab {
     flex: 1 1 auto;
     padding: var(--space-xs);
     font-size: var(--text-small);
+  }
+
+  .moments {
+    gap: var(--space-xs);
+  }
+
+  .moments__number {
+    display: none;
   }
 }
