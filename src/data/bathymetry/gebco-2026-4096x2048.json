@@ -1,0 +1,15 @@
+{
+  "version": "GEBCO_2026",
+  "width": 4096,
+  "height": 2048,
+  "min": -10475,
+  "max": 6400,
+  "unit": "m",
+  "projection": "equirectangular",
+  "rowOrder": "south-to-north",
+  "encoding": "delta-x, zigzag uint16, byte planes (low, high), zlib",
+  "sourceStride": 5,
+  "sourceMin": -10911,
+  "sourceMax": 8627,
+  "heightsSha256": "6ad33fd1fead8b794f92e63c865fc44b4fa396f90b53403ee3e07730fcad63c2"
+}
