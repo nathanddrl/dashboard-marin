@@ -1,0 +1,33 @@
+export const DATA_NATURES = ['measured', 'modeled', 'predicted'] as const
+export type DataNature = (typeof DATA_NATURES)[number]
+
+/** Provenance obligatoire de toute couche : une couche sans ces champs ne compile pas. */
+export interface LayerMeta {
+  readonly source: string
+  readonly license: string
+  readonly attribution: string
+  /** Date ISO 8601 de la dernière mise à jour des données. */
+  readonly updatedAt: string
+  readonly nature: DataNature
+}
+
+const TEXT_FIELDS = ['source', 'license', 'attribution', 'updatedAt'] as const
+
+/** Valide à l'exécution une meta venue de l'extérieur (JSON, manifeste). Lève une erreur claire. */
+export function validateMeta(input: unknown): LayerMeta {
+  if (typeof input !== 'object' || input === null) throw new Error('meta: objet attendu')
+  const record = input as Record<string, unknown>
+  for (const field of TEXT_FIELDS) {
+    const value = record[field]
+    if (typeof value !== 'string' || value.trim() === '') {
+      throw new Error(`meta.${field}: chaîne non vide requise`)
+    }
+  }
+  if (Number.isNaN(Date.parse(record['updatedAt'] as string))) {
+    throw new Error('meta.updatedAt: date ISO 8601 requise')
+  }
+  if (!DATA_NATURES.includes(record['nature'] as DataNature)) {
+    throw new Error(`meta.nature: ${DATA_NATURES.join(' | ')} requis`)
+  }
+  return input as LayerMeta
+}
