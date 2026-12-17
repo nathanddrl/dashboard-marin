@@ -4,7 +4,6 @@ import { createCameraLight } from '@/core/camera-light'
 import { startLoop } from '@/core/loop'
 import { createRenderer } from '@/core/renderer'
 import { observeResize } from '@/core/resize'
-import { Globe } from '@/globe/globe'
 import { LayerRegistry } from '@/layers/layer-registry'
 import { DisposableStack, type Disposable } from '@/shared/dispose'
 import type { EventBus } from '@/shared/event-bus'
@@ -47,8 +46,6 @@ export async function createApp(
   const stopResize = observeResize(container, renderer, rig.camera)
   stack.add({ dispose: stopResize })
 
-  const globe = stack.add(new Globe())
-  globe.attach(scene)
   const layers = stack.add(new LayerRegistry())
 
   let frames = 0
@@ -56,7 +53,6 @@ export async function createApp(
   const stopLoop = startLoop(renderer, (time, delta) => {
     rig.controls.update()
     sun.update(rig.camera)
-    globe.update(delta)
     layers.update(time, delta)
     renderer.render(scene, rig.camera)
     frames += 1
