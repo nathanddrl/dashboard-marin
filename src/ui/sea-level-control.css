@@ -5,7 +5,10 @@
   bottom: max(16px, env(safe-area-inset-bottom));
   box-sizing: border-box;
   width: min(560px, 100% - 32px);
+  padding: 10px 16px;
   transform: translateX(-50%);
+  /* Lisible même quand le relief clair passe dessous. */
+  background: rgb(11 13 16 / 0.78);
   color: #d5dadd;
   font:
     14px/1.4 system-ui,
@@ -64,8 +67,18 @@
 }
 
 .sea-level__input:focus-visible {
+  outline: none;
+}
+
+/* L'anneau entoure la poignée : autour du champ entier, il toucherait les libellés. */
+.sea-level__input:focus-visible::-webkit-slider-thumb {
   outline: 2px solid #d5dadd;
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.sea-level__input:focus-visible::-moz-range-thumb {
+  outline: 2px solid #d5dadd;
+  outline-offset: 3px;
 }
 
 .sea-level__input:disabled {
