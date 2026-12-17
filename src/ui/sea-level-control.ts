@@ -8,6 +8,7 @@ import {
   seaLevelToPosition,
   stepSeaLevel,
 } from '@/shared/sea-level'
+import { element } from '@/ui/element'
 
 const SLIDER_STEPS = 1000
 const MARKS = [SEA_LEVEL_MAX, -200, -4000, SEA_LEVEL_MIN]
@@ -45,15 +46,6 @@ export function seaLevelForKey(key: string, level: number): number | undefined {
     default:
       return undefined
   }
-}
-
-function element<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag)
-  node.className = className
-  return node
 }
 
 /** Curseur du niveau de la mer et mention des sources. N'écrit et ne lit que l'état partagé. */
