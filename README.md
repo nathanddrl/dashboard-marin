@@ -1,0 +1,37 @@
+# Dashboard Marin
+
+Un globe 3D immersif qui met en scène les vraies données de l'océan.
+On vide la mer pour voir le relief caché, on regarde la planète respirer, puis on plonge vers les espèces.
+Le visuel passe avant l'utilité ; les données restent honnêtes (source, licence, nature affichées).
+
+Nom de travail. État : carte C0 (socle), globe provisoire.
+
+## Prérequis
+
+- Node 22 (voir `.nvmrc`), par exemple `nvm use`
+- pnpm 11 (`corepack enable`)
+- Un navigateur WebGPU (Chrome, Edge, Safari récent). Sinon le rendu retombe seul en WebGL2.
+
+## Lancement
+
+```sh
+pnpm install
+pnpm dev
+```
+
+`?webgl` dans l'URL force le repli WebGL2. En dev, un badge affiche le backend actif et les FPS.
+
+## Scripts
+
+| Script           | Rôle                                   |
+| ---------------- | -------------------------------------- |
+| `pnpm dev`       | Serveur de développement Vite          |
+| `pnpm build`     | Typecheck puis build de production     |
+| `pnpm preview`   | Sert le build                          |
+| `pnpm typecheck` | `tsc --noEmit`                         |
+| `pnpm lint`      | ESLint (flat config)                   |
+| `pnpm format`    | Prettier                               |
+| `pnpm test`      | Vitest                                 |
+| `pnpm check`     | typecheck + lint + test (avant commit) |
+
+Documentation : `docs/architecture.md`, `docs/decisions/`, `docs/roadmap.md`. Agents IA : lire `CLAUDE.md`.
