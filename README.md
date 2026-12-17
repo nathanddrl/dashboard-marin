@@ -8,8 +8,8 @@ Nom de travail. État : carte C0 (socle), globe provisoire.
 
 ## Prérequis
 
-- Node 22 (voir `.nvmrc`), par exemple `nvm use`
-- pnpm 11 (`corepack enable`)
+- Node 26 LTS (voir `.nvmrc`), par exemple `nvm install` puis `nvm use`
+- pnpm 11 via Corepack, qui n'est plus livré avec Node 26 : `npm install -g corepack` puis `corepack enable`
 - Un navigateur WebGPU (Chrome, Edge, Safari récent). Sinon le rendu retombe seul en WebGL2.
 
 ## Lancement
