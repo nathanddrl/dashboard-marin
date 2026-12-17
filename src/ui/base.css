@@ -2,6 +2,17 @@
 @import '@fontsource/special-elite/latin-400.css';
 @import '@fontsource/reenie-beanie/latin-400.css';
 
+/* Le grain est peint une fois dans le fond : rien à recomposer quand le globe bouge. */
 body {
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: url('@/ui/assets/paper-grain.png') 0 0 / 192px;
+  color: var(--color-graphite);
   font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+
+canvas {
+  display: block;
 }

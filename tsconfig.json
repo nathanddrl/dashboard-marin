@@ -16,5 +16,5 @@
     "noEmit": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "vite", "vite.config.ts", "eslint.config.js"]
+  "include": ["src", "scripts", "vite", "vite.config.ts", "eslint.config.js"]
 }
