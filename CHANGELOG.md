@@ -29,6 +29,10 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Le curseur du niveau de la mer devient une règle graduée, au comportement inchangé.
 - `LayerMeta` passe de `layers/` à `shared/`.
 
+### Fixed
+
+- La rotation du globe ralentit quand on zoome : un même geste déplace l'image d'autant.
+
 ### Removed
 
 - Globe provisoire et sa rotation automatique.

@@ -1,6 +1,6 @@
 import { PerspectiveCamera } from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { COVERED_RADIUS, framingFov } from '@/core/framing'
+import { COVERED_RADIUS, framingFov, rotateSpeedFor } from '@/core/framing'
 
 export interface CameraRig {
   readonly camera: PerspectiveCamera
@@ -19,6 +19,9 @@ export function createCameraRig(domElement: HTMLElement): CameraRig {
   controls.enablePan = false
   controls.minDistance = 1.5
   controls.maxDistance = homeDistance
+  controls.addEventListener('change', () => {
+    controls.rotateSpeed = rotateSpeedFor(controls.getDistance(), homeDistance)
+  })
   return {
     camera,
     controls,
