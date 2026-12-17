@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mouvements du carnet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Special+Elite&family=Reenie+Beanie&display=swap">
+<style>
+body{margin:0}
+a{color:#2F4FA0}a:hover{color:#2B2A28}
+.tearing .piece-top{animation:tearTop .8s steps(1,end) forwards}
+.tearing .piece-bottom{animation:tearBottom .8s steps(1,end) forwards}
+@keyframes tearTop{0%{transform:none}25%{transform:translate(-4px,-6px) rotate(-3deg)}50%{transform:translate(-30px,-60px) rotate(-12deg)}75%{transform:translate(-80px,-160px) rotate(-24deg);opacity:.6}100%{transform:translate(-140px,-260px) rotate(-36deg);opacity:0}}
+@keyframes tearBottom{0%{transform:none}25%{transform:translate(3px,5px) rotate(2deg)}50%{transform:translate(20px,60px) rotate(8deg)}75%{transform:translate(50px,180px) rotate(16deg);opacity:.6}100%{transform:translate(70px,300px) rotate(22deg);opacity:0}}
+.fold-a{animation:foldA 1.1s steps(1,end)}.fold-b{animation:foldB 1.1s steps(1,end)}
+@keyframes foldA{0%{transform:rotateX(0)}20%{transform:rotateX(-40deg)}40%{transform:rotateX(-110deg)}50%{transform:rotateX(-178deg)}70%{transform:rotateX(-110deg)}85%{transform:rotateX(-40deg)}100%{transform:rotateX(0)}}
+@keyframes foldB{0%{transform:rotateX(0)}20%{transform:rotateX(-40deg)}40%{transform:rotateX(-110deg)}50%{transform:rotateX(-178deg)}70%{transform:rotateX(-110deg)}85%{transform:rotateX(-40deg)}100%{transform:rotateX(0)}}
+.stamp-a{animation:stampA .5s steps(1,end)}.stamp-b{animation:stampB .5s steps(1,end)}
+@keyframes stampA{0%{transform:scale(1.8) rotate(-4deg);opacity:0}25%{transform:scale(1.35) rotate(-18deg);opacity:.5}50%{transform:scale(.92) rotate(-12deg);opacity:1}75%{transform:scale(1.04) rotate(-15deg)}100%{transform:scale(1) rotate(-14deg)}}
+@keyframes stampB{0%{transform:scale(1.8) rotate(-4deg);opacity:0}25%{transform:scale(1.35) rotate(-18deg);opacity:.5}50%{transform:scale(.92) rotate(-12deg);opacity:1}75%{transform:scale(1.04) rotate(-15deg)}100%{transform:scale(1) rotate(-14deg)}}
+.drop-a{animation:dropA .6s steps(1,end)}.drop-b{animation:dropB .6s steps(1,end)}
+@keyframes dropA{0%{transform:translate(60px,-120px) rotate(14deg);opacity:0}25%{transform:translate(30px,-50px) rotate(8deg);opacity:1}50%{transform:translate(-6px,8px) rotate(-4deg)}75%{transform:translate(3px,-3px) rotate(-1deg)}100%{transform:translate(0,0) rotate(-2deg)}}
+@keyframes dropB{0%{transform:translate(60px,-120px) rotate(14deg);opacity:0}25%{transform:translate(30px,-50px) rotate(8deg);opacity:1}50%{transform:translate(-6px,8px) rotate(-4deg)}75%{transform:translate(3px,-3px) rotate(-1deg)}100%{transform:translate(0,0) rotate(-2deg)}}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@media (prefers-reduced-motion: reduce){.demo *{animation:none !important}}
+</style>
+</helmet>
+<div class="demo" style="position: relative; width: 1280px; height: 900px; box-sizing: border-box; padding: 48px 56px; background: #F2ECDF; color: #2B2A28; font-family: 'Special Elite', 'Courier New', monospace; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+  <header style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+    <p style="margin: 0; font-size: 14px; letter-spacing: 0.08em">DIRECTION D · le mouvement</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.02em; color: #2F4FA0; text-shadow: 3px 2px 0 rgba(240, 100, 46, 0.55)">Le carnet bouge en stop motion</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; max-width: 980px">Chaque geste du carnet avance image par image, comme une animation en papier découpé : environ 8 poses, tenues chacune, au lieu d'un mouvement fluide. Cliquez sur les boutons pour essayer.</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; flex-shrink: 0">
+    <section style="display: flex; flex-direction: column; gap: 14px" aria-label="Déchirer">
+      <div style="position: relative; height: 330px">
+        <div style="position: absolute; inset: 0; background: #FBF8F1; padding: 20px; box-sizing: border-box; font-size: 15px; line-height: 1.6"><p style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; color: #2F4FA0">{{nextTitle}}</p><p style="margin: 0">{{nextText}}</p></div>
+        <div class="{{tearClass}}" style="position: absolute; inset: 0">
+          <div class="piece-top" style="position: absolute; inset: 0; background: #CDB48A; padding: 20px; box-sizing: border-box; font-size: 15px; line-height: 1.6; clip-path: polygon(0 0, 100% 0, 100% 46%, 90% 52%, 80% 45%, 68% 53%, 55% 47%, 42% 55%, 30% 48%, 18% 54%, 8% 47%, 0 52%)"><p style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; color: #2F4FA0">{{curTitle}}</p><p style="margin: 0">{{curText}}</p></div>
+          <div class="piece-bottom" style="position: absolute; inset: 0; background: #CDB48A; padding: 20px; box-sizing: border-box; font-size: 15px; line-height: 1.6; clip-path: polygon(0 52%, 8% 47%, 18% 54%, 30% 48%, 42% 55%, 55% 47%, 68% 53%, 80% 45%, 90% 52%, 100% 46%, 100% 100%, 0 100%)"><p style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; color: #2F4FA0">{{curTitle}}</p><p style="margin: 0">{{curText}}</p></div>
+        </div>
+      </div>
+      <button type="button" onClick="{{onTear}}" style="min-height: 44px; border: none; background: #2F4FA0; color: #F2ECDF; font: inherit; font-size: 15px; cursor: pointer">Déchirer la page</button>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5">Changement de moment : la page se déchire et révèle la suivante.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px" aria-label="Plier">
+      <div style="position: relative; height: 330px; perspective: 900px">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 165px; background: #FBF8F1; padding: 18px; box-sizing: border-box; font-size: 15px; line-height: 1.7; background-image: repeating-linear-gradient(#FBF8F1 0 25px, #C9D6EA 25px 26px)">PLONGÉE N° 002<br>Site : fosse des Mariannes<br>Profondeur : −10 475 m</div>
+        <div class="{{foldClass}}" style="position: absolute; left: 0; right: 0; top: 165px; height: 165px; transform-origin: top center; transform-style: preserve-3d">
+          <div class="face" style="background: #FBF8F1; padding: 18px; box-sizing: border-box; font-size: 15px; line-height: 1.7; background-image: repeating-linear-gradient(#FBF8F1 0 25px, #C9D6EA 25px 26px)">Source : GEBCO 2026<br><span style="font-family: 'Reenie Beanie', cursive; font-size: 26px; color: #2F4FA0">plus profond que l'Everest est haut</span></div>
+          <div class="back" style="background: #CDB48A; transform: rotateX(180deg)"></div>
+        </div>
+      </div>
+      <button type="button" onClick="{{onFold}}" style="min-height: 44px; border: none; background: #2F4FA0; color: #F2ECDF; font: inherit; font-size: 15px; cursor: pointer">Plier la fiche</button>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5">Ouvrir ou refermer une fiche de plongée, un panneau, une légende.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px" aria-label="Tamponner">
+      <div style="position: relative; height: 330px; background: #FBF8F1; display: flex; align-items: center; justify-content: center">
+        <div class="{{stampClass}}" style="width: 170px; height: 170px; border: 4px solid #F0642E; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; color: #F0642E; font-size: 17px; line-height: 1.35; transform: rotate(-14deg); opacity: 0.88"><span style="display: block">{{stampWord}}<br>GEBCO<br>2026</span></div>
+      </div>
+      <button type="button" onClick="{{onStamp}}" style="min-height: 44px; border: none; background: #2F4FA0; color: #F2ECDF; font: inherit; font-size: 15px; cursor: pointer">Tamponner</button>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5">Une donnée s'affiche : son tampon dit si elle est mesurée, modélisée ou prédite.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px" aria-label="Coller">
+      <div style="position: relative; height: 330px; background: #E6DECD; display: flex; align-items: center; justify-content: center">
+        <div class="{{dropClass}}" style="position: relative; width: 210px; height: 230px; background: #0F3341; transform: rotate(-2deg)">
+          <svg aria-hidden="true" width="210" height="230"><defs><pattern id="trameM" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="#2F4FA0"></circle></pattern></defs><rect width="210" height="230" fill="url(#trameM)"></rect><path d="M0,90 C50,70 110,120 210,95" fill="none" stroke="#F2ECDF" stroke-opacity="0.75" stroke-width="1.3"></path><path d="M0,150 C60,135 120,180 210,160" fill="none" stroke="#F2ECDF" stroke-opacity="0.75" stroke-width="1.3"></path></svg>
+          <div style="position: absolute; left: -18px; top: -8px; width: 80px; height: 22px; background: rgba(233, 217, 166, 0.85); transform: rotate(-24deg)"></div>
+          <div style="position: absolute; right: -18px; bottom: -6px; width: 80px; height: 22px; background: rgba(233, 217, 166, 0.85); transform: rotate(-20deg)"></div>
+        </div>
+      </div>
+      <button type="button" onClick="{{onDrop}}" style="min-height: 44px; border: none; background: #2F4FA0; color: #F2ECDF; font: inherit; font-size: 15px; cursor: pointer">Coller la photo</button>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5">Une espèce trouvée en plongée se colle dans le carnet.</p>
+    </section>
+  </div>
+
+  <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 1.5px solid #2B2A28; padding-top: 18px; font-size: 14px; line-height: 1.55; flex-shrink: 0" aria-label="Règles du mouvement">
+    <div><h2 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #2F4FA0">Saccadé autour, fluide dedans</h2><p style="margin: 0">Le stop motion est réservé au carnet. Le globe, la caméra et les données restent fluides à 60 images par seconde.</p></div>
+    <div><h2 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #2F4FA0">Court et rare</h2><p style="margin: 0">Moins d'une seconde par geste, et seulement sur les vrais changements : un moment, une fiche, une découverte. Jamais en boucle décorative.</p></div>
+    <div><h2 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #2F4FA0">Mouvement réduit respecté</h2><p style="margin: 0">Si le système demande moins d'animations, la page change directement, sans déchirure ni pliage.</p></div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { page: 0, tearing: false, folds: 0, stamps: 0, drops: 0 };
+    this.timer = null;
+  }
+  componentWillUnmount() {
+    if (this.timer) clearTimeout(this.timer);
+  }
+  renderVals() {
+    const pages = [
+      { title: '1 · Vider l\u2019océan', text: 'Glisse la règle de profondeur et regarde le fond apparaître.' },
+      { title: '2 · Planète vivante', text: 'Les flottes de pêche, la chaleur et les courants, presque en direct.' },
+    ];
+    const s = this.state;
+    const cur = pages[s.page];
+    const next = pages[(s.page + 1) % 2];
+    const words = ['MESURÉ', 'MODÉLISÉ', 'PRÉDIT'];
+    const reduce = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return {
+      curTitle: cur.title, curText: cur.text, nextTitle: next.title, nextText: next.text,
+      tearClass: s.tearing ? 'tearing' : '',
+      foldClass: s.folds === 0 ? '' : (s.folds % 2 ? 'fold-a' : 'fold-b'),
+      stampClass: s.stamps === 0 ? '' : (s.stamps % 2 ? 'stamp-a' : 'stamp-b'),
+      dropClass: s.drops === 0 ? '' : (s.drops % 2 ? 'drop-a' : 'drop-b'),
+      stampWord: words[s.stamps % 3],
+      onTear: () => {
+        if (s.tearing) return;
+        if (reduce()) { this.setState({ page: (this.state.page + 1) % 2 }); return; }
+        this.setState({ tearing: true });
+        this.timer = setTimeout(() => { this.setState({ tearing: false, page: (this.state.page + 1) % 2 }); }, 820);
+      },
+      onFold: () => this.setState({ folds: this.state.folds + 1 }),
+      onStamp: () => this.setState({ stamps: this.state.stamps + 1 }),
+      onDrop: () => this.setState({ drops: this.state.drops + 1 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

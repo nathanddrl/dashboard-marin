@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Écran d'accueil, carnet de plongée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Special+Elite&family=Reenie+Beanie&display=swap">
+<style>
+body{margin:0}
+a{color:#2F4FA0}a:hover{color:#2B2A28}
+input[type=range]{accent-color:#F0642E}
+</style>
+</helmet>
+<div style="position: relative; min-height: 900px; box-sizing: border-box; padding: 28px 40px 32px; background: #F2ECDF; color: #2B2A28; font-family: 'Special Elite', 'Courier New', monospace; overflow: hidden">
+  <svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.14; mix-blend-mode: multiply">
+    <filter id="grainE"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+    <rect width="100%" height="100%" filter="url(#grainE)"></rect>
+  </svg>
+
+  <div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+        <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; color: #2F4FA0; text-shadow: 2px 2px 0 rgba(240, 100, 46, 0.55)">Dashboard Marin</p>
+        <p style="margin: 0; font-family: 'Reenie Beanie', cursive; font-size: 24px; color: #2F4FA0">nom de travail</p>
+      </div>
+      <nav aria-label="Moments" style="display: flex; flex-wrap: wrap; gap: 6px">
+        <button type="button" aria-current="step" style="min-height: 44px; padding: 8px 16px; border: none; background: #CDB48A; color: #2B2A28; font: inherit; font-size: 15px; cursor: pointer">1 · Vider l'océan</button>
+        <button type="button" style="min-height: 44px; padding: 8px 16px; border: 1.5px dashed #2B2A28; background: transparent; color: #2B2A28; font: inherit; font-size: 15px; cursor: pointer">2 · Planète vivante</button>
+        <button type="button" style="min-height: 44px; padding: 8px 16px; border: 1.5px dashed #2B2A28; background: transparent; color: #2B2A28; font: inherit; font-size: 15px; cursor: pointer">3 · Plongée</button>
+      </nav>
+    </header>
+
+    <main style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <section aria-label="Globe" style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; justify-content: center; padding: 10px 0 20px">
+        <div style="position: relative; width: 100%; max-width: 640px">
+          <svg viewBox="0 0 560 560" width="100%" role="img" aria-label="Esquisse du globe découpé et collé dans le carnet, relief en lignes, eau en trame bleue">
+            <defs>
+              <clipPath id="disque"><circle cx="280" cy="280" r="262"></circle></clipPath>
+              <pattern id="trameE" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.7" fill="#2F4FA0"></circle></pattern>
+            </defs>
+            <circle cx="280" cy="280" r="272" fill="#FBF8F1"></circle>
+            <g clip-path="url(#disque)">
+              <rect width="560" height="560" fill="#0F3341"></rect>
+              <g fill="none" stroke="#F2ECDF" stroke-opacity="0.7" stroke-width="1.3">
+                <path d="M0,150 C90,120 170,190 260,160 C350,130 420,200 560,170"></path>
+                <path d="M0,230 C100,205 180,270 270,245 C370,215 440,285 560,255"></path>
+                <path d="M0,320 C80,300 170,350 260,330 C350,310 430,370 560,340"></path>
+                <path d="M0,400 C100,385 190,430 280,410 C380,390 450,440 560,425"></path>
+                <path d="M250,0 C230,120 300,200 270,290 C245,370 300,460 280,560" stroke="#F0642E" stroke-opacity="0.9" stroke-width="2"></path>
+              </g>
+              <path d="M40,80 C110,60 160,110 150,170 C140,230 80,250 50,220 C20,190 10,110 40,80 Z" fill="#CDB48A"></path>
+              <path d="M360,330 C420,300 500,330 510,390 C520,450 460,490 400,470 C350,455 320,370 360,330 Z" fill="#CDB48A"></path>
+              <rect width="560" height="560" fill="url(#trameE)" fill-opacity="{{waterOpacity}}"></rect>
+            </g>
+          </svg>
+          <div style="position: absolute; left: 6%; top: 4%; width: 18%; height: 26px; background: rgba(233, 217, 166, 0.8); transform: rotate(-28deg)"></div>
+          <div style="position: absolute; right: 4%; bottom: 8%; width: 18%; height: 26px; background: rgba(233, 217, 166, 0.8); transform: rotate(-22deg)"></div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px; padding-left: 8%"><svg aria-hidden="true" width="70" height="44"><path d="M6,40 C26,36 46,26 60,8" fill="none" stroke="#2F4FA0" stroke-width="2" stroke-linecap="round"></path><path d="M60,8 L48,10 M60,8 L57,20" fill="none" stroke="#2F4FA0" stroke-width="2" stroke-linecap="round"></path></svg><p style="margin: 0; font-family: 'Reenie Beanie', cursive; font-size: 30px; line-height: 1; color: #2F4FA0; transform: rotate(-2deg)">la dorsale, en orange : elle sort la première</p></div>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <div style="position: relative; box-sizing: border-box; padding: 18px 20px 14px; background: #FBF8F1; background-image: repeating-linear-gradient(#FBF8F1 0 29px, #C9D6EA 29px 30px); transform: rotate(-1deg); font-size: 15px; line-height: 30px">
+          <p style="margin: 0">PLONGÉE N° 001</p>
+          <p style="margin: 0">Site : océan mondial</p>
+          <p style="margin: 0">Niveau de la mer : {{levelLabel}}</p>
+          <p style="margin: 0">Source : GEBCO 2026</p>
+          <p style="margin: 0">Mesuré : ~30 % du fond</p>
+          <p style="margin: 0; font-family: 'Reenie Beanie', cursive; font-size: 27px; color: #2F4FA0">{{note}}</p>
+          <div aria-hidden="true" style="position: absolute; right: 14px; top: -16px; width: 104px; height: 104px; border: 3px solid #F0642E; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; color: #F0642E; font-size: 12px; line-height: 1.3; transform: rotate(-14deg); opacity: 0.85; background: rgba(251, 248, 241, 0.4)">MODÉLISÉ<br>GEBCO<br>2026</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="niveau" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #2F4FA0">Vider l'océan</label>
+          <p style="margin: 0; font-size: 14px">Glisse pour faire descendre la mer : {{levelLabel}}</p>
+          <input id="niveau" type="range" min="0" max="100" step="1" value="{{t}}" onInput="{{onLevel}}" aria-valuetext="{{levelLabel}}" style="width: 100%; min-height: 44px; margin: 0">
+          <div aria-hidden="true" style="position: relative; height: 34px; background: #CDB48A; background-image: repeating-linear-gradient(90deg, #2B2A28 0 1px, transparent 1px 10px); background-size: 100% 10px; background-repeat: no-repeat; font-size: 12px">
+            <span style="position: absolute; left: 0; top: 13px">0</span>
+            <span style="position: absolute; left: 13.5%; top: 13px; transform: translateX(-50%)">−200</span>
+            <span style="position: absolute; left: 60.3%; top: 13px; transform: translateX(-50%)">−4 000</span>
+            <span style="position: absolute; right: 0; top: 13px">−11 000 m</span>
+          </div>
+        </div>
+
+        <p style="margin: 0; font-size: 13px; line-height: 1.5">Bathymétrie : GEBCO 2026. Environ 30 % du fond est mesuré directement, le reste est estimé par satellite.</p>
+      </aside>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 60 };
+  }
+  renderVals() {
+    const t = this.state.t;
+    const level = -11000 * Math.pow(t / 100, 2);
+    const rounded = Math.round(level / 50) * 50;
+    const label = rounded === 0 ? '0 m' : '−' + Math.abs(rounded).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' m';
+    let note = 'tout est encore sous l\u2019eau';
+    if (rounded <= -100) note = 'les plateaux continentaux affleurent';
+    if (rounded <= -2500) note = 'les dorsales sortent de l\u2019eau';
+    if (rounded <= -7000) note = 'il ne reste que les fosses';
+    const waterOpacity = (0.85 * (1 - t / 100)).toFixed(2);
+    return {
+      t,
+      levelLabel: label,
+      note,
+      waterOpacity,
+      onLevel: (e) => this.setState({ t: Number(e.target.value) }),
+    };
+  }
+}
+</script>
+</body>
+</html>
