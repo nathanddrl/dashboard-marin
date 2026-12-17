@@ -1,6 +1,7 @@
 import { PerspectiveCamera } from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { COVERED_RADIUS, framingFov, rotateSpeedFor } from '@/core/framing'
+import { useCooperativeTouch } from '@/core/touch-gestures'
 
 export interface CameraRig {
   readonly camera: PerspectiveCamera
@@ -22,10 +23,12 @@ export function createCameraRig(domElement: HTMLElement): CameraRig {
   controls.addEventListener('change', () => {
     controls.rotateSpeed = rotateSpeedFor(controls.getDistance(), homeDistance)
   })
+  const stopTouch = useCooperativeTouch(controls, domElement)
   return {
     camera,
     controls,
     dispose: () => {
+      stopTouch()
       controls.dispose()
     },
   }

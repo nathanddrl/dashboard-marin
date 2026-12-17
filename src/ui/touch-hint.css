@@ -1,0 +1,18 @@
+/* Une étiquette de papier, pour rester lisible au-dessus du globe. */
+.touch-hint {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  margin: 0;
+  padding: 2px var(--space-s);
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--color-sheet);
+  color: var(--color-ink-blue);
+  font: var(--text-hand) / 1.1 var(--font-hand);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.touch-hint:empty {
+  display: none;
+}
