@@ -1,5 +1,6 @@
 import { MeshStandardNodeMaterial, type DataTexture, type Node } from 'three/webgpu'
 import {
+  color,
   cross,
   float,
   mix,
@@ -12,7 +13,7 @@ import {
   vec2,
   vec3,
 } from 'three/tsl'
-import { screenSlope, submerged } from '@/layers/bathymetry/contour-line'
+import { screenSlope, shoreline, submerged } from '@/layers/bathymetry/contour-line'
 import { COARSE_STEP } from '@/layers/bathymetry/height-texture'
 import {
   LAND_RAMP,
@@ -21,6 +22,7 @@ import {
   smoothRamp,
   WATER_RAMP,
 } from '@/layers/bathymetry/terrain-ramps'
+import { GLOBE_COLORS } from '@/shared/theme/tokens'
 
 /** Uniforms du relief. Partagés avec la couche, qui les met à jour. */
 export function createTerrainUniforms(initialScale: number) {
@@ -79,11 +81,19 @@ export function createTerrainMaterial(
   const waterColor = linearRamp(WATER_RAMP, seaLevel.sub(ground))
   const surface = mix(groundColor, waterColor, water)
 
+  // Carte un peu plus lisse que le relief : le trait ne suit pas le grain du terrain.
+  // Gradients explicites et doublés, donc un niveau de mip au-dessus.
+  const softX = uv().dFdx().mul(2).toVar()
+  const softY = uv().dFdy().mul(2).toVar()
+  const softHeightAt = (at: Node<'vec2'>): Node<'float'> =>
+    toMeters(texture(heights, at).grad(softX, softY))
+  const shore = shoreline(softHeightAt, seaLevel, height)
+
   const material = new MeshStandardNodeMaterial({ metalness: 0, roughness: 1 })
   material.positionNode = positionLocal.mul(
     float(1).add(vertexHeight.max(seaLevel).mul(reliefScale)),
   )
   material.normalNode = transformNormalToView(mix(reliefNormal, up, water).normalize())
-  material.colorNode = surface
+  material.colorNode = mix(surface, color(GLOBE_COLORS.shoreline), shore)
   return material
 }

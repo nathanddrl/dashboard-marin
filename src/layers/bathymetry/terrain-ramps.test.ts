@@ -1,6 +1,7 @@
 import { Color } from 'three/webgpu'
 import { describe, expect, it } from 'vitest'
 import { LAND_RAMP, SEABED_RAMP, WATER_RAMP, type Ramp } from '@/layers/bathymetry/terrain-ramps'
+import { GLOBE_COLORS } from '@/shared/theme/tokens'
 
 /** Luminance relative WCAG. `Color` stocke déjà des valeurs linéaires. */
 function luminance(hex: string): number {
@@ -43,5 +44,9 @@ describe('teintes du globe', () => {
 
   it('garde le fond découvert, même le plus sombre, bien plus clair que l’eau', () => {
     expect(contrast(SEABED_RAMP.low, WATER_RAMP.low)).toBeGreaterThan(2)
+  })
+
+  it('détache le trait de rivage de l’eau profonde', () => {
+    expect(contrast(GLOBE_COLORS.shoreline, WATER_RAMP.high)).toBeGreaterThan(3)
   })
 })

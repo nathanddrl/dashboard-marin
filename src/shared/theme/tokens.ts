@@ -30,6 +30,7 @@ export const GLOBE_COLORS = {
   seabedDeep: '#98a8b8',
   waterShallow: '#35697e',
   waterDeep: COLORS.photo,
+  shoreline: COLORS.inkOrange,
 } as const
 
 export const FONTS = {
