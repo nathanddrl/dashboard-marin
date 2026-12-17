@@ -21,3 +21,14 @@ export function framingFov(distance: number, radius: number): number {
 export function rotateSpeedFor(distance: number, homeDistance: number): number {
   return (distance - EARTH_RADIUS) / (homeDistance - EARTH_RADIUS)
 }
+
+/**
+ * Vitesses au toucher, pour que le point sous le doigt y reste. OrbitControls fait un tour complet
+ * par hauteur de canvas, soit environ 4,5 fois trop au cadrage de départ ; et il change la distance
+ * au centre du globe, alors que la taille à l'écran suit la distance à la surface.
+ */
+export function touchSpeeds(distance: number, fovDeg: number): { rotate: number; zoom: number } {
+  const height = distance - EARTH_RADIUS
+  const halfView = height * Math.tan((fovDeg * Math.PI) / 360)
+  return { rotate: halfView / (Math.PI * EARTH_RADIUS), zoom: height / distance }
+}

@@ -27,7 +27,7 @@ Sous 960 px, l'écran se comporte comme une application de carte (`docs/captures
 
 - **Header compact, globe et règle tiennent dans `100svh`**, la hauteur avec les barres du navigateur affichées. La page ne défile pas. Le globe cède de la hauteur, jamais la règle. Téléphone couché : globe à gauche, règle et volet à droite.
 - **La fiche et la source sont dans un volet** (`ui/dive-drawer.ts`) ouvert par un vrai bouton. Fermé, il montre « niveau · annotation ». Ouvert, il recouvre la règle et une partie du globe ; sur un écran court, c'est son contenu qui défile. Échap le ferme, et revenir à la règle au clavier aussi, puisqu'il la cache. Sans animation avant C3.3.
-- **Gestes** : un doigt tourne, deux doigts zooment.
+- **Gestes** : un doigt tourne, deux doigts zooment. La surface suit les doigts, de près comme de loin (`touchSpeeds` dans `core/framing.ts`) : 30 px de doigt déplacent l'image de 29 px, un pincement x2 grossit x2. La vitesse de la souris, environ quatre fois plus vive, est gardée.
 - **L'ordre du DOM est l'ordre vu**, sans `order`. Au passage du seuil, `notebook.ts` déplace la fiche et la source dans le DOM : avant et après la règle sur bureau, dans le volet sur mobile. La règle ne bouge pas, pour ne pas perdre le focus.
 - **L'annonce de l'annotation** aux lecteurs d'écran est posée près de la règle : dans un volet fermé, elle serait muette.
 
