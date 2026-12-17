@@ -26,8 +26,8 @@ export const GLOBE_COLORS = {
   light: '#ffffff',
   landLow: COLORS.kraft,
   landHigh: COLORS.paper,
-  seabedShallow: '#8d9193',
-  seabedDeep: '#55595c',
+  seabedShallow: '#d4dde2',
+  seabedDeep: '#98a8b8',
   waterShallow: '#35697e',
   waterDeep: COLORS.photo,
 } as const
