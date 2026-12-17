@@ -1,7 +1,6 @@
 import '@/ui/dive-log.css'
 import type { AppState } from '@/shared/app-state'
-import type { Disposable } from '@/shared/dispose'
-import { element } from '@/ui/element'
+import { element, type MountedElement } from '@/ui/element'
 import { displaySeaLevel } from '@/ui/format'
 import { createNatureStamp, NATURE_LABELS } from '@/ui/nature-stamp'
 import { mountSeaLevelNote } from '@/ui/sea-level-note'
@@ -10,10 +9,9 @@ const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFracti
 
 /**
  * Fiche de plongée. Source, part mesurée et nature viennent de la meta de la couche ; ces lignes
- * restent vides tant qu'elle n'est pas chargée. Sur mobile la fiche est déplacée par `order` :
- * elle ne doit contenir aucun élément focusable (ADR 0005).
+ * restent vides tant qu'elle n'est pas chargée.
  */
-export function mountDiveLog(parent: HTMLElement, state: AppState): Disposable {
+export function mountDiveLog(parent: HTMLElement, state: AppState): MountedElement {
   const root = element('section', 'dive-log')
   root.setAttribute('aria-label', 'Fiche de plongée')
   const level = element('p', 'dive-log__line')
@@ -47,6 +45,7 @@ export function mountDiveLog(parent: HTMLElement, state: AppState): Disposable {
     }),
   ]
   return {
+    root,
     dispose: () => {
       for (const off of unsubscribe) off()
       note.dispose()
