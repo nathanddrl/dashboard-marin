@@ -1,0 +1,6 @@
+.sea-level-note__hand {
+  margin: 0;
+  color: var(--color-ink-blue);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+}
