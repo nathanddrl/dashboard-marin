@@ -1,13 +1,10 @@
 import { MeshStandardNodeMaterial, type DataTexture, type Node } from 'three/webgpu'
 import {
-  color,
   cross,
   float,
-  fwidth,
   mix,
   normalGeometry,
   positionLocal,
-  smoothstep,
   texture,
   transformNormalToView,
   uniform,
@@ -15,8 +12,15 @@ import {
   vec2,
   vec3,
 } from 'three/tsl'
+import { screenSlope, submerged } from '@/layers/bathymetry/contour-line'
 import { COARSE_STEP } from '@/layers/bathymetry/height-texture'
-import { GLOBE_COLORS } from '@/shared/theme/tokens'
+import {
+  LAND_RAMP,
+  linearRamp,
+  SEABED_RAMP,
+  smoothRamp,
+  WATER_RAMP,
+} from '@/layers/bathymetry/terrain-ramps'
 
 /** Uniforms du relief. Partagés avec la couche, qui les met à jour. */
 export function createTerrainUniforms(initialScale: number) {
@@ -66,32 +70,20 @@ export function createTerrainMaterial(
   const north = cross(up, east)
   const reliefNormal = up.sub(east.mul(slopeEast)).sub(north.mul(slopeNorth)).normalize()
 
-  // Rampe provisoire neutre : du gris sombre des fosses au gris clair des sommets.
   const ground = toMeters(texture(heights, uv()))
-  const seabed = mix(
-    color(GLOBE_COLORS.seabedDeep),
-    color(GLOBE_COLORS.seabedShallow),
-    smoothstep(-8000, -200, ground),
-  )
-  const groundColor = mix(seabed, color(GLOBE_COLORS.landHigh), smoothstep(-200, 4500, ground))
+  const slope = screenSlope(ground)
+  const seabed = submerged(ground, float(0), slope)
+  const groundColor = mix(smoothRamp(LAND_RAMP, ground), smoothRamp(SEABED_RAMP, ground), seabed)
 
-  // Eau là où le fond est sous le niveau. Bord adouci sur un pixel, côté mer seulement.
-  const depth = seaLevel.sub(ground)
-  const water = smoothstep(0, fwidth(depth).clamp(0.5, 400), depth)
-  // Absorption : plus la colonne d'eau est haute, plus la teinte est sombre.
-  const absorption = float(1).sub(depth.max(0).div(-2200).exp())
-  const waterColor = mix(
-    color(GLOBE_COLORS.waterShallow),
-    color(GLOBE_COLORS.waterDeep),
-    absorption,
-  )
+  const water = submerged(ground, seaLevel, slope)
+  const waterColor = linearRamp(WATER_RAMP, seaLevel.sub(ground))
+  const surface = mix(groundColor, waterColor, water)
 
-  const material = new MeshStandardNodeMaterial({ metalness: 0 })
+  const material = new MeshStandardNodeMaterial({ metalness: 0, roughness: 1 })
   material.positionNode = positionLocal.mul(
     float(1).add(vertexHeight.max(seaLevel).mul(reliefScale)),
   )
   material.normalNode = transformNormalToView(mix(reliefNormal, up, water).normalize())
-  material.colorNode = mix(groundColor, waterColor, water)
-  material.roughnessNode = mix(float(0.95), float(0.7), water)
+  material.colorNode = surface
   return material
 }

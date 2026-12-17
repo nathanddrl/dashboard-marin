@@ -18,14 +18,18 @@ export const COLORS = {
   tape: 'rgb(233 217 166 / 0.8)',
 } as const
 
-/** Couleurs du globe, reprises telles quelles de C1. Provisoires : C3.2 les remplacera. */
+/**
+ * Couleurs du globe : les matières du carnet, plus quelques teintes intermédiaires.
+ * Choix et captures : docs/decisions/0006-rendu-globe-carnet.md.
+ */
 export const GLOBE_COLORS = {
-  light: 0xffffff,
-  seabedDeep: 0x55595c,
-  seabedShallow: 0x8d9193,
-  landHigh: 0xc9cbcc,
-  waterShallow: 0x7794a0,
-  waterDeep: 0x1f3a47,
+  light: '#ffffff',
+  landLow: COLORS.kraft,
+  landHigh: COLORS.paper,
+  seabedShallow: '#8d9193',
+  seabedDeep: '#55595c',
+  waterShallow: '#35697e',
+  waterDeep: COLORS.photo,
 } as const
 
 export const FONTS = {
