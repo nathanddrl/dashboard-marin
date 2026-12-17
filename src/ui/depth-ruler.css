@@ -1,0 +1,125 @@
+.depth-ruler__title {
+  margin: 0;
+  color: var(--color-ink-blue);
+  font: 800 var(--text-heading) / 1.2 var(--font-title);
+}
+
+.depth-ruler__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-s);
+}
+
+.depth-ruler__body {
+  position: relative;
+  height: 56px;
+  background: var(--color-kraft);
+}
+
+/* Les graduations suivent le centre du curseur, qui s'arrête à 12 px de chaque bord. */
+.depth-ruler__scale {
+  position: absolute;
+  inset: 0 12px;
+}
+
+.depth-ruler__tick {
+  position: absolute;
+  top: 0;
+  left: calc(var(--position) * 100%);
+  width: 1px;
+  height: 8px;
+  margin-left: -0.5px;
+  background: var(--color-graphite);
+}
+
+.depth-ruler__tick--major {
+  height: 14px;
+}
+
+.depth-ruler__tick--mark {
+  width: 2px;
+  height: 24px;
+  margin-left: -1px;
+}
+
+.depth-ruler__mark {
+  position: absolute;
+  bottom: 6px;
+  left: calc(var(--position) * 100%);
+  transform: translateX(-50%);
+  font-size: var(--text-small);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.depth-ruler__mark:last-child {
+  transform: translateX(calc(-100% + 6px));
+}
+
+.depth-ruler__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  /* Le geste horizontal reste au curseur, sans faire défiler la page. */
+  touch-action: none;
+}
+
+/*
+ * Curseur de règle à calcul : un cadre ajouré et un fil orange, la graduation se lit à travers.
+ * WebKit et Gecko refusent un sélecteur commun, d'où la répétition.
+ */
+.depth-ruler__input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 64px;
+  appearance: none;
+  border: 2px solid var(--color-graphite);
+  border-radius: 0;
+  background: linear-gradient(var(--color-ink-orange), var(--color-ink-orange)) center / 4px 100%
+    no-repeat;
+}
+
+.depth-ruler__input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 64px;
+  border: 2px solid var(--color-graphite);
+  border-radius: 0;
+  background: linear-gradient(var(--color-ink-orange), var(--color-ink-orange)) center / 4px 100%
+    no-repeat;
+}
+
+.depth-ruler__input:focus-visible {
+  outline: none;
+}
+
+.depth-ruler__input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--color-ink-blue);
+  outline-offset: 2px;
+}
+
+.depth-ruler__input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--color-ink-blue);
+  outline-offset: 2px;
+}
+
+.depth-ruler__input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.depth-ruler__status {
+  margin: var(--space-s) 0 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.depth-ruler__status:empty {
+  margin: 0;
+}
