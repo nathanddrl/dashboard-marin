@@ -1,3 +1,3 @@
 # data/
 
-Chargement et formats des données (tuiles, NetCDF convertis, JSON). Vide pour la carte C0.
+Chargement et formats des données. `height-map.ts` décode les cartes d'altitude produites par `pipeline/`. Chaque jeu de données a son dossier, avec un README pour l'attribution et les limites.
