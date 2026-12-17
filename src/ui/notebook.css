@@ -45,8 +45,10 @@
   .notebook {
     display: flex;
     flex-direction: column;
+    position: relative;
     min-height: 100svh;
-    padding: 12px var(--space-m);
+    /* Place du volet fermé. */
+    padding: 12px var(--space-m) 76px;
   }
 
   .notebook__header {
@@ -62,6 +64,7 @@
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
+    align-items: stretch;
     gap: 12px;
   }
 
@@ -78,8 +81,23 @@
   }
 }
 
-/* Téléphone couché : le globe à gauche, la règle à droite. */
+/* Sur les plus petits écrans, la ligne du volet passe sur deux lignes. */
+@media (width < 350px) {
+  .notebook {
+    padding-bottom: 88px;
+  }
+
+  .notebook .globe {
+    width: min(100%, 100svh - 304px);
+  }
+}
+
+/* Téléphone couché : le globe à gauche, la règle et le volet à droite. */
 @media (width < 960px) and (height < 500px) and (orientation: landscape) {
+  .notebook {
+    padding-bottom: 12px;
+  }
+
   .notebook__header {
     flex-wrap: nowrap;
   }

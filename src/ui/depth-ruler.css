@@ -126,7 +126,7 @@
   margin: 0;
 }
 
-/* Sur mobile, titre et libellé partagent une ligne et le niveau se lit sous la règle. */
+/* Sur mobile, titre et libellé partagent une ligne et le niveau se lit sur le volet. */
 @media (width < 960px) {
   .depth-ruler {
     position: relative;

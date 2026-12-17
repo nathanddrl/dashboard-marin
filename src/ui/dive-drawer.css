@@ -1,0 +1,102 @@
+.dive-drawer {
+  display: none;
+}
+
+@media (width < 960px) {
+  .dive-drawer {
+    position: absolute;
+    /* Au-dessus des rubans du globe. */
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    /* Le haut du globe reste visible ; sur un écran court, c'est le volet qui défile. */
+    max-height: calc(100svh - 200px);
+    border-top: 2px solid var(--color-graphite);
+    background: var(--color-sheet);
+  }
+
+  .dive-drawer__toggle {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 62px;
+    padding: var(--space-s) 44px var(--space-s) var(--space-m);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--color-graphite);
+    font: var(--text-small) / 1.3 var(--font-body);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .dive-drawer__toggle:focus-visible {
+    outline-offset: -5px;
+  }
+
+  .dive-drawer__title {
+    color: var(--color-ink-blue);
+    font-size: var(--text-body);
+  }
+
+  /* Chevron : deux traits d'encre, vers le haut quand le volet peut s'ouvrir. */
+  .dive-drawer__toggle::after {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 10px;
+    height: 10px;
+    margin-top: -4px;
+    border: solid var(--color-ink-blue);
+    border-width: 2px 0 0 2px;
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  .dive-drawer__toggle[aria-expanded='true']::after {
+    margin-top: -9px;
+    transform: rotate(225deg);
+  }
+
+  .dive-drawer__panel {
+    position: relative;
+    min-height: 0;
+    padding: 0 var(--space-m) var(--space-m);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Dans le volet, la fiche est le papier du volet : droite et sans marge. */
+  .dive-drawer .dive-log {
+    padding: 0 0 12px;
+    background-position-y: -4px;
+    transform: none;
+  }
+
+  .dive-drawer .dive-log__stamp {
+    top: 4px;
+    right: 0;
+  }
+}
+
+/* Le tampon toucherait les lignes. Il ne dit rien que la fiche n'écrive déjà. */
+@media (width < 360px) {
+  .dive-drawer .dive-log__stamp {
+    display: none;
+  }
+}
+
+@media (width < 960px) and (height < 500px) and (orientation: landscape) {
+  .dive-drawer {
+    /* Aligné sur la règle, à droite du globe. */
+    left: calc(min(50% - 16px, 100svh - 80px) + 24px);
+    max-height: calc(100svh - 64px);
+  }
+}
