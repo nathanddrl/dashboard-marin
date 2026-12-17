@@ -26,7 +26,7 @@ export class DrainOcean implements Moment {
 
   async enter(): Promise<void> {
     if (this.layer) return
-    const layer = new BathymetryLayer(this.options)
+    const layer = new BathymetryLayer(this.state.seaLevel, this.options)
     this.layer = layer
     this.layers.register(layer)
     this.state.reliefStatus.set('loading')

@@ -7,9 +7,19 @@ import { createHeightTexture } from '@/layers/bathymetry/height-texture'
 import { createTerrainMaterial, createTerrainUniforms } from '@/layers/bathymetry/terrain-material'
 import type { Layer } from '@/layers/layer'
 import { DisposableStack } from '@/shared/dispose'
+import type { Store } from '@/shared/store'
 
 /** Segments en longitude, moitié en latitude. Coût mesuré dans l'ADR 0003. */
 export const DEFAULT_SEGMENTS = 1024
+
+/** Rapidité avec laquelle l'eau rejoint le niveau demandé, par seconde. */
+const SEA_LEVEL_RESPONSE = 14
+
+/** Rapproche le niveau affiché du niveau demandé, sans dépendre du nombre d'images par seconde. */
+export function approachSeaLevel(current: number, target: number, delta: number): number {
+  const next = target + (current - target) * Math.exp(-SEA_LEVEL_RESPONSE * delta)
+  return Math.abs(next - target) < 0.5 ? target : next
+}
 
 export interface BathymetryOptions {
   readonly exaggeration?: number
@@ -18,11 +28,12 @@ export interface BathymetryOptions {
   readonly loadHeights?: (signal: AbortSignal) => Promise<HeightMap>
 }
 
-/** Relief mondial, terres et fonds marins. */
+/** Relief mondial, terres et fonds marins, sous une mer dont le niveau suit l'état partagé. */
 export class BathymetryLayer implements Layer {
   readonly id = 'bathymetry'
   readonly meta = BATHYMETRY_META
 
+  private readonly seaLevel: Pick<Store<number>, 'get'>
   private readonly options: BathymetryOptions
   private readonly uniforms: ReturnType<typeof createTerrainUniforms>
   private readonly resources = new DisposableStack()
@@ -30,9 +41,11 @@ export class BathymetryLayer implements Layer {
   private mesh: Mesh | undefined
   private visible = true
 
-  constructor(options: BathymetryOptions = {}) {
+  constructor(seaLevel: Pick<Store<number>, 'get'>, options: BathymetryOptions = {}) {
+    this.seaLevel = seaLevel
     this.options = options
     this.uniforms = createTerrainUniforms(reliefScale(options.exaggeration ?? DEFAULT_EXAGGERATION))
+    this.uniforms.seaLevel.value = seaLevel.get()
   }
 
   async load(): Promise<void> {
@@ -55,8 +68,9 @@ export class BathymetryLayer implements Layer {
     this.uniforms.reliefScale.value = reliefScale(value)
   }
 
-  update(): void {
-    // Relief statique.
+  update(_time: number, delta: number): void {
+    const { seaLevel } = this.uniforms
+    seaLevel.value = approachSeaLevel(seaLevel.value, this.seaLevel.get(), delta)
   }
 
   setVisible(visible: boolean): void {

@@ -1,13 +1,22 @@
 import { Mesh, Scene, type DataTexture } from 'three/webgpu'
 import { describe, expect, it, vi } from 'vitest'
 import type { HeightMap } from '@/data/height-map'
-import { BathymetryLayer, type BathymetryOptions } from '@/layers/bathymetry/bathymetry-layer'
+import {
+  approachSeaLevel,
+  BathymetryLayer,
+  type BathymetryOptions,
+} from '@/layers/bathymetry/bathymetry-layer'
 import { validateMeta } from '@/layers/layer-meta'
+import { createAppState } from '@/shared/app-state'
 
 const map: HeightMap = { width: 4, height: 2, heights: new Int16Array(8) }
 
 function createLayer(options: BathymetryOptions = {}): BathymetryLayer {
-  return new BathymetryLayer({ segments: 8, loadHeights: () => Promise.resolve(map), ...options })
+  return new BathymetryLayer(createAppState().seaLevel, {
+    segments: 8,
+    loadHeights: () => Promise.resolve(map),
+    ...options,
+  })
 }
 
 describe('BathymetryLayer', () => {
@@ -67,5 +76,24 @@ describe('BathymetryLayer', () => {
     layer.attach(scene)
     expect(scene.children[0]?.visible).toBe(false)
     layer.dispose()
+  })
+})
+
+describe('niveau de la mer', () => {
+  it("porte dans l'uniform le niveau borné de l'état partagé", () => {
+    const { seaLevel } = createAppState()
+    const layer = new BathymetryLayer(seaLevel)
+    seaLevel.set(-50000)
+    for (let i = 0; i < 120; i += 1) layer.update(0, 1 / 60)
+    expect(layer['uniforms'].seaLevel.value).toBe(-11000)
+    layer.dispose()
+  })
+
+  it('approche la cible au même rythme à 30 et 60 images par seconde', () => {
+    const slow = approachSeaLevel(0, -4000, 1 / 30)
+    const fast = approachSeaLevel(approachSeaLevel(0, -4000, 1 / 60), -4000, 1 / 60)
+    expect(fast).toBeCloseTo(slow, 6)
+    expect(slow).toBeLessThan(0)
+    expect(slow).toBeGreaterThan(-4000)
   })
 })

@@ -3,6 +3,7 @@ import {
   color,
   cross,
   float,
+  fwidth,
   mix,
   normalGeometry,
   positionLocal,
@@ -21,6 +22,8 @@ export function createTerrainUniforms(initialScale: number) {
   return {
     /** Unités de scène par mètre, exagération comprise. */
     reliefScale: uniform(initialScale),
+    /** Niveau de la mer affiché, en mètres. */
+    seaLevel: uniform(0),
   }
 }
 
@@ -31,13 +34,16 @@ function toMeters(sample: Node<'vec4'>): Node<'float'> {
   return sample.r.mul(COARSE_STEP).add(sample.g)
 }
 
-/** Relief du globe : sommets déplacés et normales recalculées depuis la carte d'altitude. */
+/**
+ * Relief et eau du globe sur une seule surface : les sommets sous le niveau de la mer sont
+ * remontés à ce niveau et peints en eau. Aucun z-fighting possible sur les côtes.
+ */
 export function createTerrainMaterial(
   heights: DataTexture,
   uniforms: TerrainUniforms,
 ): MeshStandardNodeMaterial {
   const { width, height } = heights.image
-  const { reliefScale } = uniforms
+  const { reliefScale, seaLevel } = uniforms
 
   const vertexHeight = toMeters(texture(heights, uv()).level(float(0)))
 
@@ -64,10 +70,19 @@ export function createTerrainMaterial(
   const seabed = mix(color(0x55595c), color(0x8d9193), smoothstep(-8000, -200, ground))
   const groundColor = mix(seabed, color(0xc9cbcc), smoothstep(-200, 4500, ground))
 
+  // Eau là où le fond est sous le niveau. Bord adouci sur un pixel, côté mer seulement.
+  const depth = seaLevel.sub(ground)
+  const water = smoothstep(0, fwidth(depth).clamp(0.5, 400), depth)
+  // Absorption : plus la colonne d'eau est haute, plus la teinte est sombre.
+  const absorption = float(1).sub(depth.max(0).div(-2200).exp())
+  const waterColor = mix(color(0x7794a0), color(0x1f3a47), absorption)
+
   const material = new MeshStandardNodeMaterial({ metalness: 0 })
-  material.positionNode = positionLocal.mul(float(1).add(vertexHeight.mul(reliefScale)))
-  material.normalNode = transformNormalToView(reliefNormal)
-  material.colorNode = groundColor
-  material.roughnessNode = float(0.95)
+  material.positionNode = positionLocal.mul(
+    float(1).add(vertexHeight.max(seaLevel).mul(reliefScale)),
+  )
+  material.normalNode = transformNormalToView(mix(reliefNormal, up, water).normalize())
+  material.colorNode = mix(groundColor, waterColor, water)
+  material.roughnessNode = mix(float(0.95), float(0.7), water)
   return material
 }
