@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
-import { themePlugin } from './vite/theme-plugin'
+import { themePlugin } from './vite/theme-plugin.ts'
 
 export default defineConfig({
   plugins: [themePlugin()],

@@ -1,5 +1,5 @@
 import type { HtmlTagDescriptor, Plugin } from 'vite'
-import { COLORS, toCssVariables } from '../src/shared/theme/tokens'
+import { COLORS, toCssVariables } from '../src/shared/theme/tokens.ts'
 
 /** Polices lisibles dès le premier écran. Reenie Beanie, décorative, attend son tour. */
 const PRELOADED_FONTS = /(?:bricolage-grotesque|special-elite)-latin-\d+-normal-[^/]+\.woff2$/
