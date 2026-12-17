@@ -1,0 +1,27 @@
+.dive-log {
+  position: relative;
+  padding: var(--space-m) 20px 14px;
+  background: repeating-linear-gradient(
+    var(--color-sheet) 0 29px,
+    var(--color-sheet-line) 29px 30px
+  );
+  font-size: var(--text-body);
+  line-height: 30px;
+  transform: rotate(-1deg);
+}
+
+.dive-log__line {
+  min-height: 30px;
+  margin: 0;
+}
+
+.dive-log__title {
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.dive-log__stamp {
+  position: absolute;
+  top: -24px;
+  right: 10px;
+}
